@@ -21,6 +21,7 @@ type WalletValue = {
 const WalletContext = createContext<WalletValue | null>(null);
 const WALLET_CHOICE = "pactora-wallet-on";
 const WALLET_MODULE = "pactora-wallet-module";
+const WALLET_ADDRESS = "pactora-wallet-address";
 let started = false;
 
 function walletChosen() {
@@ -39,9 +40,35 @@ function savedWallet() {
   }
 }
 
+function savedAddress() {
+  try {
+    return window.localStorage.getItem(WALLET_ADDRESS) || undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 function rememberWallet(id: string) {
   try {
     window.localStorage.setItem(WALLET_MODULE, id);
+  } catch {
+    return;
+  }
+}
+
+function rememberAddress(address: string) {
+  try {
+    window.localStorage.setItem(WALLET_ADDRESS, address);
+  } catch {
+    return;
+  }
+}
+
+function clearWalletSession() {
+  try {
+    window.localStorage.removeItem(WALLET_CHOICE);
+    window.localStorage.removeItem(WALLET_MODULE);
+    window.localStorage.removeItem(WALLET_ADDRESS);
   } catch {
     return;
   }
@@ -238,12 +265,15 @@ export function WalletProvider({ children }: { children: ReactNode }) {
         setReady(true);
         return;
       }
-      setAddress(event.payload.address || undefined);
+      const next = event.payload.address || undefined;
+      if (next) {
+        rememberAddress(next);
+        setAddress(next);
+      }
       setReady(true);
     });
     const stopDisconnect = StellarWalletsKit.on(KitEventType.DISCONNECT, () => {
-      window.localStorage.removeItem(WALLET_CHOICE);
-      window.localStorage.removeItem(WALLET_MODULE);
+      clearWalletSession();
       setAddress(undefined);
       setReady(true);
     });
@@ -251,11 +281,19 @@ export function WalletProvider({ children }: { children: ReactNode }) {
       setAddress(undefined);
       setReady(true);
     } else {
+      const remembered = savedAddress();
+      if (remembered) setAddress(remembered);
       void StellarWalletsKit.getAddress()
         .then(({ address: current }) => {
-          if (walletChosen()) setAddress(current);
+          if (!walletChosen()) return;
+          if (current) {
+            rememberAddress(current);
+            setAddress(current);
+          }
         })
-        .catch(() => setAddress(undefined))
+        .catch(() => {
+          if (!walletChosen()) setAddress(undefined);
+        })
         .finally(() => setReady(true));
     }
     return () => {
@@ -274,6 +312,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
         const result = await StellarWalletsKit.authModal();
         window.localStorage.setItem(WALLET_CHOICE, "1");
         rememberWallet(StellarWalletsKit.selectedModule.productId);
+        rememberAddress(result.address);
         setAddress(result.address);
       } catch (error) {
         if (closedByUser(error)) return;
@@ -281,8 +320,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
       }
     },
     async disconnect() {
-      window.localStorage.removeItem(WALLET_CHOICE);
-      window.localStorage.removeItem(WALLET_MODULE);
+      clearWalletSession();
       setAddress(undefined);
       await StellarWalletsKit.disconnect();
     },
