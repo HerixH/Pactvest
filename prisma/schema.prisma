@@ -1,0 +1,99 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model PactRecord {
+  id         Int                @id
+  client     String
+  freelancer String
+  token      String
+  title            String
+  summary          String
+  termsHash        String
+  clientName       String             @default("")
+  clientEmail      String             @default("")
+  freelancerName   String             @default("")
+  freelancerEmail  String             @default("")
+  asset            String             @default("USDC")
+  createdAt        DateTime           @default(now())
+  milestones       MilestoneRecord[]
+}
+
+model Profile {
+  wallet    String   @id
+  name      String   @default("")
+  email     String   @default("")
+  updatedAt DateTime @updatedAt
+}
+
+model MilestoneRecord {
+  id           Int        @id @default(autoincrement())
+  pactId       Int
+  index        Int
+  title        String
+  description  String
+  criteria     String
+  amount       String
+  status       Int                @default(1)
+  evidenceText          String?
+  evidenceHash          String?
+  aiReview              String?
+  disputedAt            DateTime?
+  clientResolution      String             @default("")
+  freelancerResolution  String             @default("")
+  pact         PactRecord @relation(fields: [pactId], references: [id], onDelete: Cascade)
+
+  @@unique([pactId, index])
+}
+
+model UsedSignature {
+  signature String   @id
+  createdAt DateTime @default(now())
+}
+
+model PaymentRecord {
+  id        Int      @id @default(autoincrement())
+  sender    String
+  recipient String
+  amount    String
+  asset     String   @default("USDC")
+  note           String    @default("")
+  txHash         String    @unique
+  senderEmail    String    @default("")
+  recipientEmail String    @default("")
+  receiptSentAt  DateTime?
+  createdAt      DateTime  @default(now())
+}
+
+model VerificationRecord {
+  id        Int      @id @default(autoincrement())
+  wallet    String
+  title     String   @default("")
+  criteria  String
+  evidence  String
+  review    String
+  createdAt DateTime @default(now())
+}
+
+model RiskRecord {
+  id        Int      @id @default(autoincrement())
+  wallet    String
+  subject   String
+  report    String
+  createdAt DateTime @default(now())
+}
+
+model Activity {
+  id        Int      @id @default(autoincrement())
+  kind      String
+  pactId    Int?
+  wallet    String
+  summary   String
+  txHash    String   @default("")
+  createdAt DateTime @default(now())
+}

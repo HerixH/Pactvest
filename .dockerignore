@@ -1,0 +1,12 @@
+node_modules
+.next
+.git
+.env
+.env.*
+prisma/*.db
+prisma/*.db-journal
+.tools
+contracts
+pactguard-linked-pact-kit
+public/brand/hero-mark.png
+*.md

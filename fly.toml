@@ -1,0 +1,30 @@
+app = "pactora"
+primary_region = "iad"
+
+[build]
+
+[env]
+  DATABASE_URL = "file:/data/sqlite.db"
+  PORT = "8080"
+  APP_ORIGIN = "https://pactora.fly.dev"
+  HORIZON_URL = "https://horizon-testnet.stellar.org"
+  SOROBAN_RPC_URL = "https://soroban-testnet.stellar.org"
+  NEXT_PUBLIC_USDC_CODE = "USDC"
+  NEXT_PUBLIC_USDC_ISSUER = "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+  USDC_CODE = "USDC"
+  USDC_ISSUER = "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[mounts]]
+  source = "data"
+  destination = "/data"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"
