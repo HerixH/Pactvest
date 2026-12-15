@@ -19,3 +19,5 @@ next-env.d.ts
 .vercel
 .env*
 .neon
+
+_deploy_nogit/

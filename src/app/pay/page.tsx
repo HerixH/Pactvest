@@ -4,10 +4,11 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { isPublicKey, publicKey } from "@/lib/account";
+import { BrandLoader } from "@/components/brand-loader";
 import { CardClose, CardOpen } from "@/components/card-close";
 import { MaterialCard } from "@/components/material-card";
 import { WalletButton } from "@/components/wallet-button";
-import { Mark, WaitingLabel, WalletConfirmNotice } from "@/components/mark";
+import { WaitingLabel } from "@/components/mark";
 import { Button, Field, TextArea } from "@/components/ui";
 import { postJson } from "@/lib/client-api";
 import { FAUCETS, friendbotUrl } from "@/lib/config";
@@ -47,6 +48,12 @@ export default function PayPage() {
   const [query, setQuery] = useState("");
   const [kind, setKind] = useState<"all" | "sent" | "received" | "USDC" | "XLM">("all");
   const [payments, setPayments] = useState<Payment[]>([]);
+  const [previewProcessing, setPreviewProcessing] = useState(false);
+  const showProcessing = previewProcessing || busy || performing;
+
+  useEffect(() => {
+    setPreviewProcessing(new URLSearchParams(window.location.search).get("preview") === "processing");
+  }, []);
 
   useEffect(() => {
     if (!address) return;
@@ -200,7 +207,7 @@ export default function PayPage() {
             <Field label={`Amount in ${asset}`} value={amount} inputMode="decimal" placeholder="25" onChange={(event) => setAmount(event.target.value)} />
             <TextArea label="Note" value={note} placeholder="What this payment is for." onChange={(event) => setNote(event.target.value)} />
             <Button disabled={busy} onClick={send}>
-              {performing ? <PerformingTransaction /> : busy ? <WaitingLabel /> : `Send ${asset}`}
+              {busy ? "Processing…" : `Send ${asset}`}
             </Button>
           </div>
         </MaterialCard>
@@ -209,12 +216,17 @@ export default function PayPage() {
         )
       )}
 
-      {performing ? (
-        <PerformingTransaction className="mt-4 text-sm leading-6 text-zinc-300" />
-      ) : notice && busy ? (
-        <WalletConfirmNotice message={notice} />
-      ) : notice ? (
-        <p className="mt-4 text-sm leading-6 text-zinc-300">{notice}</p>
+      {notice && !showProcessing ? <p className="mt-4 text-sm leading-6 text-zinc-300">{notice}</p> : null}
+
+      {showProcessing ? (
+        <BrandLoader
+          label={performing || previewProcessing ? "Processing payment" : "Waiting for wallet"}
+          detail={
+            performing || previewProcessing
+              ? "Submitting the payment on Stellar testnet…"
+              : notice || "Confirm the payment in your wallet."
+          }
+        />
       ) : null}
 
       {payments.length > 0 ? (
@@ -301,11 +313,3 @@ export default function PayPage() {
   );
 }
 
-function PerformingTransaction({ className = "" }: { className?: string }) {
-  return (
-    <span className={`inline-flex items-center justify-center gap-2 ${className}`}>
-      <Mark className="loader-mark-pulse h-5 w-5" />
-      Performing transaction
-    </span>
-  );
-}
