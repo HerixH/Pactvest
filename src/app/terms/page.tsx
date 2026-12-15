@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function TermsPage() {
   return (
     <InfoPage eyebrow="Pactvest" title="Terms">
-      <p>Effective 3 December 2026. These terms cover use of the Pactvest MVP v0.1 app and the escrow contract it points to.</p>
+      <p>Effective 16 December 2026. These terms cover use of the Pactvest MVP v0.1 app and the escrow contract it points to.</p>
       <InfoSection title="Testnet only">
         <p>
           v0.1 is test software on Stellar testnet. USDC in this app is testnet USDC. It has no cash value. Do not send mainnet assets to these

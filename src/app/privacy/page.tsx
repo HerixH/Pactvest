@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <InfoPage eyebrow="Pactvest" title="Privacy">
-      <p>Effective 3 December 2026. This notice describes the Pactvest MVP v0.1 app you are using on Stellar testnet.</p>
+      <p>Effective 16 December 2026. This notice describes the Pactvest MVP v0.1 app you are using on Stellar testnet.</p>
       <InfoSection title="Wallet">
         <p>
           You connect a Stellar wallet in your browser. Pactvest does not receive your seed phrase or private key. It cannot move USDC or XLM
