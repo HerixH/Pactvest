@@ -1,7 +1,11 @@
 # Pactvest
 
 <p align="center">
-  <img src="docs/diagrams/hero-banner.svg" alt="Pactvest: AI advises. The client wallet pays on Stellar." width="100%" />
+  <img src="public/brand/lockup-dark.svg" alt="Pactvest" width="420" />
+</p>
+
+<p align="center">
+  <img src="docs/diagrams/hero-banner.svg" alt="Pactvest on Stellar testnet" width="100%" />
 </p>
 
 Pactvest is trust infrastructure for digital freelance work. A client and a freelancer agree on milestones. The freelancer submits evidence. An optional AI review checks that evidence against the criteria. **Only the client’s Stellar wallet can release funds**, and only when the client signs the payment.

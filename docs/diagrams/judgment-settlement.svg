@@ -1,59 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" role="img" aria-labelledby="title desc">
-  <title id="title">Judgment stays off-chain; settlement stays on Stellar</title>
-  <desc id="desc">Two lanes: AI and app handle judgment; only a client-signed Stellar payment moves funds.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" role="img" aria-labelledby="title">
+  <title id="title">Judgment and settlement</title>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0b0d0a"/>
-      <stop offset="100%" stop-color="#121612"/>
-    </linearGradient>
-    <linearGradient id="lime" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#e4ff5e"/>
-      <stop offset="100%" stop-color="#c6f000"/>
-    </linearGradient>
-    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#1a1f1c"/>
-      <stop offset="100%" stop-color="#141816"/>
-    </linearGradient>
-    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="6" result="b"/>
-      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
+    <linearGradient id="jsBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0b0d0a"/><stop offset="100%" stop-color="#141816"/></linearGradient>
+    <pattern id="jsDots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#c6f000" fill-opacity=".12"/></pattern>
+    <linearGradient id="jsLimeE" gradientUnits="userSpaceOnUse" x1="0" y1="-19" x2="0" y2="19"><stop offset="0" stop-color="#F6FFB8"/><stop offset=".5" stop-color="#D5FF3A"/><stop offset="1" stop-color="#7FB300"/></linearGradient>
+    <linearGradient id="jsLimeF" gradientUnits="userSpaceOnUse" x1="-20" y1="-19" x2="22" y2="19"><stop offset="0" stop-color="#E4FF5E"/><stop offset=".45" stop-color="#C6F000"/><stop offset="1" stop-color="#8CC200"/></linearGradient>
+    <linearGradient id="jsObE" gradientUnits="userSpaceOnUse" x1="0" y1="-19" x2="0" y2="19"><stop offset="0" stop-color="#5E8176"/><stop offset=".5" stop-color="#2B3F39"/><stop offset="1" stop-color="#1F6B58"/></linearGradient>
+    <linearGradient id="jsObF" gradientUnits="userSpaceOnUse" x1="-25" y1="-19" x2="10" y2="19"><stop offset="0" stop-color="#1C2321"/><stop offset=".5" stop-color="#0E1311"/><stop offset="1" stop-color="#050807"/></linearGradient>
+    <clipPath id="jsTop"><rect x="-60" y="-40" width="120" height="40"/></clipPath>
   </defs>
-  <rect width="960" height="420" rx="28" fill="url(#bg)"/>
-  <circle cx="820" cy="70" r="90" fill="#c6f000" opacity=".05"/>
-  <circle cx="120" cy="360" r="110" fill="#c6f000" opacity=".04"/>
+  <rect width="960" height="420" rx="28" fill="url(#jsBg)"/>
+  <rect width="960" height="420" rx="28" fill="url(#jsDots)"/>
+  <text x="48" y="48" fill="#f4f4f5" font-family="Archivo Black, Impact, Arial Black, sans-serif" font-size="26">SPLIT THE TRUST PROBLEM</text>
+  <text x="48" y="78" fill="#a1a1aa" font-family="Manrope, Segoe UI, sans-serif" font-size="14">AI can advise. Only a Stellar signature can pay.</text>
 
-  <text x="48" y="52" fill="#f4f4f5" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-weight="700">Split the trust problem</text>
-  <text x="48" y="82" fill="#a1a1aa" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">AI can advise. Only a Stellar signature can pay.</text>
-
-  <!-- Left lane -->
-  <rect x="40" y="120" width="400" height="250" rx="22" fill="url(#panel)" stroke="#ffffff14"/>
-  <rect x="40" y="120" width="8" height="250" rx="4" fill="#71717a"/>
-  <text x="68" y="158" fill="#a1a1aa" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" letter-spacing="2">JUDGMENT</text>
-  <text x="68" y="188" fill="#f4f4f5" font-family="Georgia, 'Times New Roman', serif" font-size="22">App + optional AI</text>
-  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#d4d4d8">
-    <text x="68" y="230">• Structure the deal into milestones</text>
-    <text x="68" y="258">• Review evidence against criteria</text>
-    <text x="68" y="286">• Show risk and reputation context</text>
-    <text x="68" y="314">• Never release, refund, or freeze funds</text>
+  <rect x="40" y="110" width="400" height="260" rx="22" fill="#141816" stroke="rgba(255,255,255,0.1)"/>
+  <rect x="40" y="110" width="6" height="260" rx="3" fill="#71717a"/>
+  <text x="68" y="148" fill="#a1a1aa" font-family="Manrope, Segoe UI, sans-serif" font-size="11" letter-spacing="2" font-weight="700">JUDGMENT</text>
+  <text x="68" y="180" fill="#f4f4f5" font-family="Archivo Black, Impact, Arial Black, sans-serif" font-size="20">APP + OPTIONAL AI</text>
+  <g font-family="Manrope, Segoe UI, sans-serif" font-size="14" fill="#d4d4d8">
+    <text x="68" y="220">Structure the deal into milestones</text>
+    <text x="68" y="248">Review evidence against criteria</text>
+    <text x="68" y="276">Show risk and reputation context</text>
+    <text x="68" y="304">Never release, refund, or freeze funds</text>
   </g>
 
-  <!-- Right lane -->
-  <rect x="520" y="120" width="400" height="250" rx="22" fill="url(#panel)" stroke="#c6f00055"/>
-  <rect x="520" y="120" width="8" height="250" rx="4" fill="url(#lime)"/>
-  <text x="548" y="158" fill="#c6f000" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" letter-spacing="2">SETTLEMENT</text>
-  <text x="548" y="188" fill="#f4f4f5" font-family="Georgia, 'Times New Roman', serif" font-size="22">Client wallet on Stellar</text>
-  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#d4d4d8">
-    <text x="548" y="230">• Funds stay in the client wallet</text>
-    <text x="548" y="258">• Pactvest prepares the payment XDR</text>
-    <text x="548" y="286">• Client signs in Freighter / Lobstr / …</text>
-    <text x="548" y="314">• Horizon settles; receipt is stored</text>
+  <rect x="520" y="110" width="400" height="260" rx="22" fill="#141816" stroke="rgba(198,240,0,0.35)"/>
+  <rect x="520" y="110" width="6" height="260" rx="3" fill="#c6f000"/>
+  <text x="548" y="148" fill="#c6f000" font-family="Manrope, Segoe UI, sans-serif" font-size="11" letter-spacing="2" font-weight="700">SETTLEMENT</text>
+  <text x="548" y="180" fill="#f4f4f5" font-family="Archivo Black, Impact, Arial Black, sans-serif" font-size="20">CLIENT WALLET</text>
+  <g font-family="Manrope, Segoe UI, sans-serif" font-size="14" fill="#d4d4d8">
+    <text x="548" y="220">Funds stay in the client wallet</text>
+    <text x="548" y="248">Pactvest prepares the payment XDR</text>
+    <text x="548" y="276">Client signs in Freighter / Lobstr / …</text>
+    <text x="548" y="304">Horizon settles; receipt is stored</text>
   </g>
 
-  <!-- Bridge -->
-  <g filter="url(#glow)">
-    <path d="M440 245 H520" stroke="#c6f000" stroke-width="2" stroke-dasharray="6 6"/>
-    <circle cx="480" cy="245" r="18" fill="#0b0d0a" stroke="#c6f000" stroke-width="2"/>
-    <text x="480" y="250" text-anchor="middle" fill="#c6f000" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="700">SIGN</text>
+  <path d="M440 240 H520" stroke="#c6f000" stroke-width="2" stroke-dasharray="6 6"/>
+  <circle cx="480" cy="240" r="28" fill="#0b0d0a" stroke="#c6f000" stroke-width="2"/>
+  <g transform="translate(480 240) scale(0.55)">
+    <g transform="rotate(28)">
+      <path d="M -22 -13 H -6 A 13 13 0 0 1 -6 13 H -22 A 13 13 0 0 1 -22 -13 Z" fill="none" stroke="url(#jsObE)" stroke-width="11" stroke-linejoin="round"/>
+      <path d="M -22 -13 H -6 A 13 13 0 0 1 -6 13 H -22 A 13 13 0 0 1 -22 -13 Z" fill="none" stroke="url(#jsObF)" stroke-width="8.6"/>
+      <path d="M 6 -13 H 22 A 13 13 0 0 1 22 13 H 6 A 13 13 0 0 1 6 -13 Z" fill="none" stroke="url(#jsLimeE)" stroke-width="11" stroke-linejoin="round"/>
+      <path d="M 6 -13 H 22 A 13 13 0 0 1 22 13 H 6 A 13 13 0 0 1 6 -13 Z" fill="none" stroke="url(#jsLimeF)" stroke-width="8.8"/>
+      <g clip-path="url(#jsTop)">
+        <path d="M -22 -13 H -6 A 13 13 0 0 1 -6 13 H -22 A 13 13 0 0 1 -22 -13 Z" fill="none" stroke="url(#jsObE)" stroke-width="11" stroke-linejoin="round"/>
+        <path d="M -22 -13 H -6 A 13 13 0 0 1 -6 13 H -22 A 13 13 0 0 1 -22 -13 Z" fill="none" stroke="url(#jsObF)" stroke-width="8.6"/>
+      </g>
+    </g>
   </g>
 </svg>

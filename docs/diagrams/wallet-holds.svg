@@ -1,38 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360" role="img" aria-labelledby="title desc">
-  <title id="title">Funds stay in the client wallet until release</title>
-  <desc id="desc">Timeline showing USDC or XLM remaining in the client wallet through agreement and review, then leaving only after a signed Stellar payment.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360" role="img" aria-labelledby="title">
+  <title id="title">Custody in v0.1</title>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#0b0d0a"/>
-      <stop offset="100%" stop-color="#141816"/>
-    </linearGradient>
-    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+    <linearGradient id="whBg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#0b0d0a"/><stop offset="100%" stop-color="#141816"/></linearGradient>
+    <pattern id="whDots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#c6f000" fill-opacity=".1"/></pattern>
+    <linearGradient id="whBar" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#2a2f2b"/>
       <stop offset="72%" stop-color="#3a4a20"/>
       <stop offset="72%" stop-color="#c6f000"/>
       <stop offset="100%" stop-color="#e4ff5e"/>
     </linearGradient>
+    <linearGradient id="whLimeE" gradientUnits="userSpaceOnUse" x1="0" y1="-19" x2="0" y2="19"><stop offset="0" stop-color="#F6FFB8"/><stop offset=".5" stop-color="#D5FF3A"/><stop offset="1" stop-color="#7FB300"/></linearGradient>
+    <linearGradient id="whLimeF" gradientUnits="userSpaceOnUse" x1="-20" y1="-19" x2="22" y2="19"><stop offset="0" stop-color="#E4FF5E"/><stop offset=".45" stop-color="#C6F000"/><stop offset="1" stop-color="#8CC200"/></linearGradient>
+    <linearGradient id="whObE" gradientUnits="userSpaceOnUse" x1="0" y1="-19" x2="0" y2="19"><stop offset="0" stop-color="#5E8176"/><stop offset=".5" stop-color="#2B3F39"/><stop offset="1" stop-color="#1F6B58"/></linearGradient>
+    <linearGradient id="whObF" gradientUnits="userSpaceOnUse" x1="-25" y1="-19" x2="10" y2="19"><stop offset="0" stop-color="#1C2321"/><stop offset=".5" stop-color="#0E1311"/><stop offset="1" stop-color="#050807"/></linearGradient>
+    <clipPath id="whTop"><rect x="-60" y="-40" width="120" height="40"/></clipPath>
   </defs>
-  <rect width="960" height="360" rx="28" fill="url(#bg)"/>
-  <text x="48" y="52" fill="#f4f4f5" font-family="Georgia, 'Times New Roman', serif" font-size="26" font-weight="700">Custody in v0.1</text>
-  <text x="48" y="82" fill="#a1a1aa" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">USDC / XLM never sits in a Pactvest hot wallet. The client holds it until they sign.</text>
+  <rect width="960" height="360" rx="28" fill="url(#whBg)"/>
+  <rect width="960" height="360" rx="28" fill="url(#whDots)"/>
+  <text x="48" y="48" fill="#f4f4f5" font-family="Archivo Black, Impact, Arial Black, sans-serif" font-size="24">CUSTODY IN v0.1</text>
+  <text x="48" y="78" fill="#a1a1aa" font-family="Manrope, Segoe UI, sans-serif" font-size="14">USDC / XLM never sits in a Pactvest hot wallet. The client holds it until they sign.</text>
 
-  <!-- Wallet card -->
-  <rect x="48" y="120" width="220" height="180" rx="20" fill="#1a1f1c" stroke="#c6f00066" stroke-width="1.5"/>
-  <text x="68" y="158" fill="#c6f000" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" letter-spacing="2">CLIENT WALLET</text>
-  <text x="68" y="198" fill="#f4f4f5" font-family="Georgia, 'Times New Roman', serif" font-size="28">USDC · XLM</text>
-  <text x="68" y="232" fill="#a1a1aa" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">Stellar testnet account</text>
-  <text x="68" y="270" fill="#71717a" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">No admin key can move this</text>
+  <rect x="48" y="120" width="220" height="180" rx="20" fill="#141816" stroke="rgba(198,240,0,0.4)" stroke-width="1.5"/>
+  <g transform="translate(158 168) scale(0.9)">
+    <g transform="rotate(28)">
+      <path d="M -22 -13 H -6 A 13 13 0 0 1 -6 13 H -22 A 13 13 0 0 1 -22 -13 Z" fill="none" stroke="url(#whObE)" stroke-width="11" stroke-linejoin="round"/>
+      <path d="M -22 -13 H -6 A 13 13 0 0 1 -6 13 H -22 A 13 13 0 0 1 -22 -13 Z" fill="none" stroke="url(#whObF)" stroke-width="8.6"/>
+      <path d="M 6 -13 H 22 A 13 13 0 0 1 22 13 H 6 A 13 13 0 0 1 6 -13 Z" fill="none" stroke="url(#whLimeE)" stroke-width="11" stroke-linejoin="round"/>
+      <path d="M 6 -13 H 22 A 13 13 0 0 1 22 13 H 6 A 13 13 0 0 1 6 -13 Z" fill="none" stroke="url(#whLimeF)" stroke-width="8.8"/>
+      <g clip-path="url(#whTop)">
+        <path d="M -22 -13 H -6 A 13 13 0 0 1 -6 13 H -22 A 13 13 0 0 1 -22 -13 Z" fill="none" stroke="url(#whObE)" stroke-width="11" stroke-linejoin="round"/>
+        <path d="M -22 -13 H -6 A 13 13 0 0 1 -6 13 H -22 A 13 13 0 0 1 -22 -13 Z" fill="none" stroke="url(#whObF)" stroke-width="8.6"/>
+      </g>
+    </g>
+  </g>
+  <text x="158" y="230" text-anchor="middle" fill="#c6f000" font-family="Manrope, Segoe UI, sans-serif" font-size="11" letter-spacing="2" font-weight="700">CLIENT WALLET</text>
+  <text x="158" y="258" text-anchor="middle" fill="#f4f4f5" font-family="Archivo Black, Impact, Arial Black, sans-serif" font-size="18">USDC · XLM</text>
+  <text x="158" y="282" text-anchor="middle" fill="#71717a" font-family="Manrope, Segoe UI, sans-serif" font-size="12">No admin key can move this</text>
 
-  <!-- Timeline -->
-  <text x="310" y="140" fill="#a1a1aa" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" letter-spacing="1.5">FUNDS TIMELINE</text>
+  <text x="310" y="140" fill="#a1a1aa" font-family="Manrope, Segoe UI, sans-serif" font-size="12" letter-spacing="1.5" font-weight="700">FUNDS TIMELINE</text>
   <rect x="310" y="170" width="600" height="28" rx="14" fill="#1a1f1c"/>
-  <rect x="310" y="170" width="600" height="28" rx="14" fill="url(#bar)" opacity=".95"/>
-  <text x="330" y="189" fill="#0b0d0a" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700">Held by client</text>
-  <text x="780" y="189" fill="#0b0d0a" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700">Paid</text>
+  <rect x="310" y="170" width="600" height="28" rx="14" fill="url(#whBar)"/>
+  <text x="330" y="189" fill="#0b0d0a" font-family="Manrope, Segoe UI, sans-serif" font-size="12" font-weight="700">Held by client</text>
+  <text x="780" y="189" fill="#0b0d0a" font-family="Manrope, Segoe UI, sans-serif" font-size="12" font-weight="700">Paid</text>
 
-  <!-- Markers -->
-  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#d4d4d8">
+  <g font-family="Manrope, Segoe UI, sans-serif" font-size="12" fill="#d4d4d8">
     <line x1="360" y1="210" x2="360" y2="230" stroke="#52525b"/>
     <text x="360" y="250" text-anchor="middle">Pact opens</text>
     <line x1="520" y1="210" x2="520" y2="230" stroke="#52525b"/>
@@ -42,6 +53,5 @@
     <line x1="820" y1="210" x2="820" y2="230" stroke="#c6f000"/>
     <text x="820" y="250" text-anchor="middle" fill="#c6f000">Client signs</text>
   </g>
-
-  <text x="310" y="300" fill="#71717a" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">Dispute without agreement → milestone returns to the client. Still no transfer.</text>
+  <text x="310" y="300" fill="#71717a" font-family="Manrope, Segoe UI, sans-serif" font-size="13">Dispute without agreement → milestone returns to the client. Still no transfer.</text>
 </svg>

@@ -1,54 +1,66 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" role="img" aria-labelledby="title desc">
-  <title id="title">Pactvest system map</title>
-  <desc id="desc">Browser and wallet talk to Pactvest API; API talks to Neon and Stellar Horizon; optional OpenAI for review.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" role="img" aria-labelledby="title">
+  <title id="title">System map</title>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#080a08"/>
-      <stop offset="100%" stop-color="#121612"/>
-    </linearGradient>
-    <linearGradient id="lime" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#e4ff5e"/>
-      <stop offset="100%" stop-color="#c6f000"/>
-    </linearGradient>
+    <linearGradient id="smBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0b0d0a"/><stop offset="100%" stop-color="#141816"/></linearGradient>
+    <pattern id="smDots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#c6f000" fill-opacity=".1"/></pattern>
+    <linearGradient id="smLimeE" gradientUnits="userSpaceOnUse" x1="0" y1="-19" x2="0" y2="19"><stop offset="0" stop-color="#F6FFB8"/><stop offset=".5" stop-color="#D5FF3A"/><stop offset="1" stop-color="#7FB300"/></linearGradient>
+    <linearGradient id="smLimeF" gradientUnits="userSpaceOnUse" x1="-20" y1="-19" x2="22" y2="19"><stop offset="0" stop-color="#E4FF5E"/><stop offset=".45" stop-color="#C6F000"/><stop offset="1" stop-color="#8CC200"/></linearGradient>
+    <linearGradient id="smObE" gradientUnits="userSpaceOnUse" x1="0" y1="-19" x2="0" y2="19"><stop offset="0" stop-color="#5E8176"/><stop offset=".5" stop-color="#2B3F39"/><stop offset="1" stop-color="#1F6B58"/></linearGradient>
+    <linearGradient id="smObF" gradientUnits="userSpaceOnUse" x1="-25" y1="-19" x2="10" y2="19"><stop offset="0" stop-color="#1C2321"/><stop offset=".5" stop-color="#0E1311"/><stop offset="1" stop-color="#050807"/></linearGradient>
+    <clipPath id="smTop"><rect x="-60" y="-40" width="120" height="40"/></clipPath>
   </defs>
-  <rect width="960" height="520" rx="28" fill="url(#bg)"/>
-  <text x="48" y="48" fill="#f4f4f5" font-family="Georgia, 'Times New Roman', serif" font-size="26" font-weight="700">System map</text>
-  <text x="48" y="76" fill="#a1a1aa" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">Prepare off-chain. Sign in the wallet. Settle on Horizon. Persist the receipt.</text>
+  <rect width="960" height="520" rx="28" fill="url(#smBg)"/>
+  <rect width="960" height="520" rx="28" fill="url(#smDots)"/>
+  <g transform="translate(48 36) scale(0.7)">
+    <g transform="rotate(28)">
+      <path d="M -22 -13 H -6 A 13 13 0 0 1 -6 13 H -22 A 13 13 0 0 1 -22 -13 Z" fill="none" stroke="url(#smObE)" stroke-width="11" stroke-linejoin="round"/>
+      <path d="M -22 -13 H -6 A 13 13 0 0 1 -6 13 H -22 A 13 13 0 0 1 -22 -13 Z" fill="none" stroke="url(#smObF)" stroke-width="8.6"/>
+      <path d="M 6 -13 H 22 A 13 13 0 0 1 22 13 H 6 A 13 13 0 0 1 6 -13 Z" fill="none" stroke="url(#smLimeE)" stroke-width="11" stroke-linejoin="round"/>
+      <path d="M 6 -13 H 22 A 13 13 0 0 1 22 13 H 6 A 13 13 0 0 1 6 -13 Z" fill="none" stroke="url(#smLimeF)" stroke-width="8.8"/>
+      <g clip-path="url(#smTop)">
+        <path d="M -22 -13 H -6 A 13 13 0 0 1 -6 13 H -22 A 13 13 0 0 1 -22 -13 Z" fill="none" stroke="url(#smObE)" stroke-width="11" stroke-linejoin="round"/>
+        <path d="M -22 -13 H -6 A 13 13 0 0 1 -6 13 H -22 A 13 13 0 0 1 -22 -13 Z" fill="none" stroke="url(#smObF)" stroke-width="8.6"/>
+      </g>
+    </g>
+  </g>
+  <text x="100" y="48" fill="#f4f4f5" font-family="Archivo Black, Impact, Arial Black, sans-serif" font-size="26">SYSTEM MAP</text>
+  <text x="100" y="76" fill="#a1a1aa" font-family="Manrope, Segoe UI, sans-serif" font-size="14">Prepare off-chain. Sign in the wallet. Settle on Horizon. Persist the receipt.</text>
 
-  <!-- Layer labels -->
-  <text x="48" y="120" fill="#71717a" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" letter-spacing="2">EDGE</text>
-  <rect x="48" y="132" width="280" height="120" rx="18" fill="#1a1f1c" stroke="#ffffff14"/>
-  <text x="72" y="168" fill="#f4f4f5" font-family="Georgia, 'Times New Roman', serif" font-size="18">Next.js app</text>
-  <text x="72" y="196" fill="#a1a1aa" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">Escrow · Pay · Verify · Risk</text>
-  <text x="72" y="220" fill="#a1a1aa" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">Reputation · API docs</text>
+  <text x="48" y="120" fill="#71717a" font-family="Manrope, Segoe UI, sans-serif" font-size="11" letter-spacing="2" font-weight="700">EDGE</text>
+  <rect x="48" y="132" width="280" height="120" rx="18" fill="#141816" stroke="rgba(255,255,255,0.1)"/>
+  <text x="72" y="168" fill="#f4f4f5" font-family="Archivo Black, Impact, Arial Black, sans-serif" font-size="16">NEXT.JS APP</text>
+  <text x="72" y="196" fill="#a1a1aa" font-family="Manrope, Segoe UI, sans-serif" font-size="13">Escrow · Pay · Verify · Risk</text>
+  <text x="72" y="220" fill="#a1a1aa" font-family="Manrope, Segoe UI, sans-serif" font-size="13">Reputation · API docs</text>
 
-  <rect x="352" y="132" width="240" height="120" rx="18" fill="#1a2208" stroke="#c6f00055"/>
-  <text x="376" y="168" fill="#c6f000" font-family="Georgia, 'Times New Roman', serif" font-size="18">Stellar wallet</text>
-  <text x="376" y="196" fill="#d4d4d8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">Freighter · Lobstr · Kit</text>
-  <text x="376" y="220" fill="#d4d4d8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">Signs payment XDR</text>
+  <rect x="352" y="132" width="240" height="120" rx="18" fill="#141816" stroke="rgba(198,240,0,0.35)"/>
+  <text x="376" y="168" fill="#c6f000" font-family="Archivo Black, Impact, Arial Black, sans-serif" font-size="16">STELLAR WALLET</text>
+  <text x="376" y="196" fill="#d4d4d8" font-family="Manrope, Segoe UI, sans-serif" font-size="13">Freighter · Lobstr · Kit</text>
+  <text x="376" y="220" fill="#d4d4d8" font-family="Manrope, Segoe UI, sans-serif" font-size="13">Signs payment XDR</text>
 
-  <text x="48" y="290" fill="#71717a" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" letter-spacing="2">PACTVEST</text>
-  <rect x="48" y="302" width="544" height="100" rx="18" fill="#1a1f1c" stroke="#ffffff14"/>
-  <text x="72" y="340" fill="#f4f4f5" font-family="Georgia, 'Times New Roman', serif" font-size="18">API routes + Prisma</text>
-  <text x="72" y="368" fill="#a1a1aa" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">Build payment · verify signature · store pact / receipt · optional OpenAI review</text>
+  <text x="48" y="290" fill="#71717a" font-family="Manrope, Segoe UI, sans-serif" font-size="11" letter-spacing="2" font-weight="700">PACTVEST</text>
+  <rect x="48" y="302" width="544" height="100" rx="18" fill="#141816" stroke="rgba(255,255,255,0.1)"/>
+  <text x="72" y="340" fill="#f4f4f5" font-family="Archivo Black, Impact, Arial Black, sans-serif" font-size="16">API ROUTES + PRISMA</text>
+  <text x="72" y="368" fill="#a1a1aa" font-family="Manrope, Segoe UI, sans-serif" font-size="13">Build payment · verify signature · store pact / receipt · optional OpenAI</text>
 
-  <text x="640" y="120" fill="#71717a" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" letter-spacing="2">DATA</text>
-  <rect x="640" y="132" width="272" height="120" rx="18" fill="#1a1f1c" stroke="#ffffff14"/>
-  <text x="664" y="178" fill="#f4f4f5" font-family="Georgia, 'Times New Roman', serif" font-size="18">Neon Postgres</text>
-  <text x="664" y="210" fill="#a1a1aa" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">Pacts · payments · profiles</text>
+  <text x="640" y="120" fill="#71717a" font-family="Manrope, Segoe UI, sans-serif" font-size="11" letter-spacing="2" font-weight="700">DATA</text>
+  <rect x="640" y="132" width="272" height="120" rx="18" fill="#141816" stroke="rgba(255,255,255,0.1)"/>
+  <text x="664" y="178" fill="#f4f4f5" font-family="Archivo Black, Impact, Arial Black, sans-serif" font-size="16">NEON POSTGRES</text>
+  <text x="664" y="210" fill="#a1a1aa" font-family="Manrope, Segoe UI, sans-serif" font-size="13">Pacts · payments · profiles</text>
 
-  <text x="640" y="290" fill="#71717a" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" letter-spacing="2">CHAIN</text>
-  <rect x="640" y="302" width="272" height="100" rx="18" fill="#1a2208" stroke="#c6f00066"/>
-  <text x="664" y="340" fill="#c6f000" font-family="Georgia, 'Times New Roman', serif" font-size="18">Horizon testnet</text>
-  <text x="664" y="368" fill="#d4d4d8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">Submit · confirm · explore</text>
+  <text x="640" y="290" fill="#71717a" font-family="Manrope, Segoe UI, sans-serif" font-size="11" letter-spacing="2" font-weight="700">CHAIN</text>
+  <rect x="640" y="302" width="272" height="100" rx="18" fill="#141816" stroke="rgba(198,240,0,0.4)"/>
+  <g transform="translate(664 322)" fill="#c6f000">
+    <path transform="scale(0.9)" d="M12.003 1.716c-1.37 0-2.7.27-3.948.78A10.18 10.18 0 0 0 2.66 7.901a10.136 10.136 0 0 0-.797 3.954c0 .258.01.516.027.775a1.942 1.942 0 0 1-1.055 1.88L0 14.934v1.902l2.463-1.26.072-.032v.005l.77-.39.758-.385.066-.039 14.807-7.56 1.666-.847 3.392-1.732V2.694L17.792 5.86 3.744 13.025l-.104.055-.017-.115a8.286 8.286 0 0 1-.071-1.105c0-2.255.88-4.377 2.474-5.977a8.462 8.462 0 0 1 2.71-1.82 8.513 8.513 0 0 1 3.2-.654h.067a8.41 8.41 0 0 1 4.09 1.055l1.628-.83.126-.066a10.11 10.11 0 0 0-5.845-1.853zM24 7.143 5.047 16.808l-1.666.847L0 19.382v1.902l3.282-1.671 2.91-1.485 14.058-7.153.105-.055.016.115c.05.369.072.743.072 1.11 0 2.255-.88 4.383-2.475 5.978a8.461 8.461 0 0 1-2.71 1.82 8.305 8.305 0 0 1-3.2.654h-.06c-1.441 0-2.86-.369-4.102-1.061l-.066.033-1.683.857c.594.418 1.232.776 1.903 1.062a10.11 10.11 0 0 0 3.947.797 10.09 10.09 0 0 0 7.17-2.975 10.136 10.136 0 0 0 2.969-7.18c0-.259-.005-.523-.027-.781a1.942 1.942 0 0 1 1.055-1.88L24 9.044z"/>
+  </g>
+  <text x="700" y="340" fill="#c6f000" font-family="Archivo Black, Impact, Arial Black, sans-serif" font-size="16">HORIZON TESTNET</text>
+  <text x="664" y="372" fill="#d4d4d8" font-family="Manrope, Segoe UI, sans-serif" font-size="13">Submit · confirm · explore</text>
 
-  <!-- Flow arrows as simple lines -->
   <path d="M188 252 V302" stroke="#c6f000" stroke-width="1.5" stroke-dasharray="4 4"/>
   <path d="M472 252 V302" stroke="#c6f000" stroke-width="1.5"/>
   <path d="M592 352 H640" stroke="#c6f000" stroke-width="1.5"/>
-  <path d="M776 252 V302" stroke="#ffffff44" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <path d="M776 252 V302" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" stroke-dasharray="4 4"/>
 
-  <rect x="48" y="430" width="864" height="60" rx="16" fill="#141816" stroke="#c6f00033"/>
-  <text x="72" y="466" fill="#c6f000" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700">Settlement rule:</text>
-  <text x="210" y="466" fill="#e4e4e7" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15">app prepares → wallet signs → Horizon accepts → Pactvest stores the receipt</text>
+  <rect x="48" y="430" width="864" height="60" rx="16" fill="#141816" stroke="rgba(198,240,0,0.25)"/>
+  <text x="72" y="466" fill="#c6f000" font-family="Manrope, Segoe UI, sans-serif" font-size="15" font-weight="700">Settlement rule:</text>
+  <text x="210" y="466" fill="#e4e4e7" font-family="Manrope, Segoe UI, sans-serif" font-size="15">app prepares → wallet signs → Horizon accepts → Pactvest stores the receipt</text>
 </svg>

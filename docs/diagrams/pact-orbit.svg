@@ -1,94 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" role="img" aria-labelledby="title desc">
-  <title id="title">Pactvest Full Orbit workflow</title>
-  <desc id="desc">Nine steps arranged in an orbit around the Pactvest core: agree, deliver, review, release on Stellar.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" role="img" aria-labelledby="title">
+  <title id="title">How a pact orbits</title>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#080a08"/>
-      <stop offset="55%" stop-color="#0f1310"/>
-      <stop offset="100%" stop-color="#151a16"/>
-    </linearGradient>
-    <linearGradient id="lime" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#f6ffb8"/>
-      <stop offset="50%" stop-color="#c6f000"/>
-      <stop offset="100%" stop-color="#8cc200"/>
-    </linearGradient>
-    <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#c6f000" stop-opacity=".35"/>
-      <stop offset="70%" stop-color="#c6f000" stop-opacity=".06"/>
-      <stop offset="100%" stop-color="#c6f000" stop-opacity="0"/>
-    </radialGradient>
+    <linearGradient id="oBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0b0d0a"/><stop offset="100%" stop-color="#141816"/></linearGradient>
+    <pattern id="oDots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#c6f000" fill-opacity=".12"/></pattern>
+    <radialGradient id="oGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#c6f000" stop-opacity=".22"/><stop offset="70%" stop-color="#c6f000" stop-opacity=".04"/><stop offset="100%" stop-color="#c6f000" stop-opacity="0"/></radialGradient>
+    <linearGradient id="oLimeE" gradientUnits="userSpaceOnUse" x1="0" y1="-19" x2="0" y2="19"><stop offset="0" stop-color="#F6FFB8"/><stop offset=".5" stop-color="#D5FF3A"/><stop offset="1" stop-color="#7FB300"/></linearGradient>
+    <linearGradient id="oLimeF" gradientUnits="userSpaceOnUse" x1="-20" y1="-19" x2="22" y2="19"><stop offset="0" stop-color="#E4FF5E"/><stop offset=".45" stop-color="#C6F000"/><stop offset="1" stop-color="#8CC200"/></linearGradient>
+    <linearGradient id="oObE" gradientUnits="userSpaceOnUse" x1="0" y1="-19" x2="0" y2="19"><stop offset="0" stop-color="#5E8176"/><stop offset=".5" stop-color="#2B3F39"/><stop offset="1" stop-color="#1F6B58"/></linearGradient>
+    <linearGradient id="oObF" gradientUnits="userSpaceOnUse" x1="-25" y1="-19" x2="10" y2="19"><stop offset="0" stop-color="#1C2321"/><stop offset=".5" stop-color="#0E1311"/><stop offset="1" stop-color="#050807"/></linearGradient>
+    <clipPath id="oTop"><rect x="-60" y="-40" width="120" height="40"/></clipPath>
   </defs>
-
-  <rect width="960" height="640" rx="28" fill="url(#bg)"/>
-  <circle cx="480" cy="340" r="210" fill="url(#coreGlow)"/>
-
-  <!-- Orbit rings -->
-  <circle cx="480" cy="340" r="168" fill="none" stroke="#c6f000" stroke-opacity=".18" stroke-width="1.5" stroke-dasharray="3 10"/>
+  <rect width="960" height="640" rx="28" fill="url(#oBg)"/>
+  <rect width="960" height="640" rx="28" fill="url(#oDots)"/>
+  <circle cx="480" cy="340" r="210" fill="url(#oGlow)"/>
+  <circle cx="480" cy="340" r="168" fill="none" stroke="#c6f000" stroke-opacity=".2" stroke-width="1.5" stroke-dasharray="3 10"/>
   <circle cx="480" cy="340" r="220" fill="none" stroke="#ffffff" stroke-opacity=".08" stroke-width="1"/>
   <circle cx="480" cy="340" r="268" fill="none" stroke="#c6f000" stroke-opacity=".12" stroke-width="1" stroke-dasharray="2 14"/>
 
-  <!-- Core -->
-  <circle cx="480" cy="340" r="64" fill="#141816" stroke="url(#lime)" stroke-width="2.5"/>
-  <text x="480" y="332" text-anchor="middle" fill="#c6f000" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="700">PACTVEST</text>
-  <text x="480" y="354" text-anchor="middle" fill="#a1a1aa" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11">client signs · Stellar pays</text>
-
-  <text x="48" y="48" fill="#f4f4f5" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-weight="700">How a pact orbits</text>
-  <text x="48" y="78" fill="#a1a1aa" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">From brief to on-chain release. AI never holds the keys.</text>
-
-  <!-- Nodes: angles around circle, r≈220 -->
-  <!-- helper positions computed roughly -->
-  <!-- 1 top -->
-  <g transform="translate(480 120)">
-    <circle r="28" fill="#1a1f1c" stroke="#c6f000" stroke-width="2"/>
-    <text y="5" text-anchor="middle" fill="#c6f000" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700">01</text>
-    <text y="52" text-anchor="middle" fill="#f4f4f5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Agree</text>
-  </g>
-  <!-- 2 -->
-  <g transform="translate(635 165)">
-    <circle r="28" fill="#1a1f1c" stroke="#ffffff33" stroke-width="1.5"/>
-    <text y="5" text-anchor="middle" fill="#e4e4e7" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700">02</text>
-    <text y="52" text-anchor="middle" fill="#d4d4d8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Structure</text>
-  </g>
-  <!-- 3 -->
-  <g transform="translate(700 290)">
-    <circle r="28" fill="#1a1f1c" stroke="#ffffff33" stroke-width="1.5"/>
-    <text y="5" text-anchor="middle" fill="#e4e4e7" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700">03</text>
-    <text y="52" text-anchor="middle" fill="#d4d4d8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Sign pact</text>
-  </g>
-  <!-- 4 -->
-  <g transform="translate(655 430)">
-    <circle r="28" fill="#1a1f1c" stroke="#ffffff33" stroke-width="1.5"/>
-    <text y="5" text-anchor="middle" fill="#e4e4e7" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700">04</text>
-    <text y="52" text-anchor="middle" fill="#d4d4d8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Submit</text>
-  </g>
-  <!-- 5 -->
-  <g transform="translate(480 500)">
-    <circle r="28" fill="#1a1f1c" stroke="#ffffff33" stroke-width="1.5"/>
-    <text y="5" text-anchor="middle" fill="#e4e4e7" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700">05</text>
-    <text y="52" text-anchor="middle" fill="#d4d4d8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">AI review</text>
-  </g>
-  <!-- 6 -->
-  <g transform="translate(305 430)">
-    <circle r="28" fill="#1a1f1c" stroke="#ffffff33" stroke-width="1.5"/>
-    <text y="5" text-anchor="middle" fill="#e4e4e7" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700">06</text>
-    <text y="52" text-anchor="middle" fill="#d4d4d8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Decide</text>
-  </g>
-  <!-- 7 highlight release -->
-  <g transform="translate(260 290)">
-    <circle r="30" fill="#1a2208" stroke="url(#lime)" stroke-width="2.5"/>
-    <text y="5" text-anchor="middle" fill="#c6f000" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700">07</text>
-    <text y="54" text-anchor="middle" fill="#c6f000" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700">Release</text>
-  </g>
-  <!-- 8 -->
-  <g transform="translate(325 165)">
-    <circle r="28" fill="#1a1f1c" stroke="#ffffff33" stroke-width="1.5"/>
-    <text y="5" text-anchor="middle" fill="#e4e4e7" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700">08</text>
-    <text y="52" text-anchor="middle" fill="#d4d4d8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Receipt</text>
+  <circle cx="480" cy="340" r="72" fill="#141816" stroke="rgba(198,240,0,0.35)" stroke-width="1.5"/>
+  <g transform="translate(480 340) scale(1.35)">
+    <g transform="rotate(28)">
+      <path d="M -22 -13 H -6 A 13 13 0 0 1 -6 13 H -22 A 13 13 0 0 1 -22 -13 Z" fill="none" stroke="url(#oObE)" stroke-width="11" stroke-linejoin="round"/>
+      <path d="M -22 -13 H -6 A 13 13 0 0 1 -6 13 H -22 A 13 13 0 0 1 -22 -13 Z" fill="none" stroke="url(#oObF)" stroke-width="8.6"/>
+      <path d="M 6 -13 H 22 A 13 13 0 0 1 22 13 H 6 A 13 13 0 0 1 6 -13 Z" fill="none" stroke="url(#oLimeE)" stroke-width="11" stroke-linejoin="round"/>
+      <path d="M 6 -13 H 22 A 13 13 0 0 1 22 13 H 6 A 13 13 0 0 1 6 -13 Z" fill="none" stroke="url(#oLimeF)" stroke-width="8.8"/>
+      <g clip-path="url(#oTop)">
+        <path d="M -22 -13 H -6 A 13 13 0 0 1 -6 13 H -22 A 13 13 0 0 1 -22 -13 Z" fill="none" stroke="url(#oObE)" stroke-width="11" stroke-linejoin="round"/>
+        <path d="M -22 -13 H -6 A 13 13 0 0 1 -6 13 H -22 A 13 13 0 0 1 -22 -13 Z" fill="none" stroke="url(#oObF)" stroke-width="8.6"/>
+      </g>
+    </g>
   </g>
 
-  <!-- Legend strip -->
-  <rect x="40" y="575" width="880" height="40" rx="12" fill="#141816" stroke="#ffffff10"/>
+  <text x="48" y="48" fill="#f4f4f5" font-family="Archivo Black, Impact, Arial Black, sans-serif" font-size="28">HOW A PACT ORBITS</text>
+  <text x="48" y="78" fill="#a1a1aa" font-family="Manrope, Segoe UI, sans-serif" font-size="14">From brief to on-chain release. AI never holds the keys.</text>
+
+  <g font-family="Manrope, Segoe UI, sans-serif">
+    <g transform="translate(480 120)"><circle r="30" fill="#141816" stroke="#c6f000" stroke-width="2"/><text y="5" text-anchor="middle" fill="#c6f000" font-size="13" font-weight="700">01</text><text y="54" text-anchor="middle" fill="#f4f4f5" font-size="12">Agree</text></g>
+    <g transform="translate(635 165)"><circle r="28" fill="#141816" stroke="rgba(255,255,255,0.15)"/><text y="5" text-anchor="middle" fill="#e4e4e7" font-size="13" font-weight="700">02</text><text y="52" text-anchor="middle" fill="#d4d4d8" font-size="12">Structure</text></g>
+    <g transform="translate(700 290)"><circle r="28" fill="#141816" stroke="rgba(255,255,255,0.15)"/><text y="5" text-anchor="middle" fill="#e4e4e7" font-size="13" font-weight="700">03</text><text y="52" text-anchor="middle" fill="#d4d4d8" font-size="12">Sign pact</text></g>
+    <g transform="translate(655 430)"><circle r="28" fill="#141816" stroke="rgba(255,255,255,0.15)"/><text y="5" text-anchor="middle" fill="#e4e4e7" font-size="13" font-weight="700">04</text><text y="52" text-anchor="middle" fill="#d4d4d8" font-size="12">Submit</text></g>
+    <g transform="translate(480 500)"><circle r="28" fill="#141816" stroke="rgba(255,255,255,0.15)"/><text y="5" text-anchor="middle" fill="#e4e4e7" font-size="13" font-weight="700">05</text><text y="52" text-anchor="middle" fill="#d4d4d8" font-size="12">AI review</text></g>
+    <g transform="translate(305 430)"><circle r="28" fill="#141816" stroke="rgba(255,255,255,0.15)"/><text y="5" text-anchor="middle" fill="#e4e4e7" font-size="13" font-weight="700">06</text><text y="52" text-anchor="middle" fill="#d4d4d8" font-size="12">Decide</text></g>
+    <g transform="translate(260 290)"><circle r="32" fill="#1a2208" stroke="#c6f000" stroke-width="2.5"/><text y="5" text-anchor="middle" fill="#c6f000" font-size="13" font-weight="700">07</text><text y="56" text-anchor="middle" fill="#c6f000" font-size="12" font-weight="700">Release</text></g>
+    <g transform="translate(325 165)"><circle r="28" fill="#141816" stroke="rgba(255,255,255,0.15)"/><text y="5" text-anchor="middle" fill="#e4e4e7" font-size="13" font-weight="700">08</text><text y="52" text-anchor="middle" fill="#d4d4d8" font-size="12">Receipt</text></g>
+  </g>
+
+  <rect x="40" y="575" width="880" height="40" rx="12" fill="#141816" stroke="rgba(255,255,255,0.1)"/>
   <circle cx="70" cy="595" r="6" fill="#c6f000"/>
-  <text x="86" y="600" fill="#d4d4d8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">Lime node = money moves (client wallet signature)</text>
-  <text x="520" y="600" fill="#71717a" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">Gray nodes = agreement, evidence, and advice only</text>
+  <text x="86" y="600" fill="#d4d4d8" font-family="Manrope, Segoe UI, sans-serif" font-size="13">Lime = money moves (client wallet signature)</text>
+  <text x="520" y="600" fill="#71717a" font-family="Manrope, Segoe UI, sans-serif" font-size="13">Gray = agreement, evidence, and advice only</text>
 </svg>
