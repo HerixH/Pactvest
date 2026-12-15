@@ -10,15 +10,30 @@ export type PlatformStats = {
   payments: string;
 };
 
+const emptyStats: PlatformStats = {
+  pacts: "0",
+  released: "0",
+  usdc: "0",
+  xlm: "0",
+  payments: "0",
+};
+
 export async function platformStats(): Promise<PlatformStats> {
-  const [pacts, paymentRows, released] = await Promise.all([
-    prisma.pactRecord.count(),
-    prisma.paymentRecord.findMany({ select: { amount: true, asset: true } }),
-    prisma.milestoneRecord.findMany({
-      where: { status: 3 },
-      select: { amount: true, pact: { select: { asset: true } } },
-    }),
-  ]);
+  let pacts: number;
+  let paymentRows: { amount: string; asset: string }[];
+  let released: { amount: string; pact: { asset: string } }[];
+  try {
+    [pacts, paymentRows, released] = await Promise.all([
+      prisma.pactRecord.count(),
+      prisma.paymentRecord.findMany({ select: { amount: true, asset: true } }),
+      prisma.milestoneRecord.findMany({
+        where: { status: 3 },
+        select: { amount: true, pact: { select: { asset: true } } },
+      }),
+    ]);
+  } catch {
+    return emptyStats;
+  }
 
   let usdc = 0n;
   let xlm = 0n;

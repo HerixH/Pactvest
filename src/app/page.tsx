@@ -9,7 +9,13 @@ import { platformStats } from "@/lib/platform";
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const stats = await platformStats();
+  const stats = await platformStats().catch(() => ({
+    pacts: "0",
+    released: "0",
+    usdc: "0",
+    xlm: "0",
+    payments: "0",
+  }));
   return (
     <main>
       <section className="mx-auto flex max-w-5xl flex-col items-center px-4 pt-10 text-center sm:px-5 md:pt-16">

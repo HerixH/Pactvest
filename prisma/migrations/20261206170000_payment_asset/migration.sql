@@ -1,1 +1,0 @@
-ALTER TABLE "PaymentRecord" ADD COLUMN "asset" TEXT NOT NULL DEFAULT 'USDC';

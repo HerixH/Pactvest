@@ -9,7 +9,7 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  serverExternalPackages: ["@prisma/client", "prisma", "@stellar/stellar-sdk"],
+  serverExternalPackages: ["@prisma/client", "prisma", "@stellar/stellar-sdk", "pg"],
 };
 
 export default nextConfig;

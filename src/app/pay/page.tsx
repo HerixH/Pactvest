@@ -252,23 +252,27 @@ export default function PayPage() {
                 </button>
               ))}
             </div>
-            <div className="mt-3 grid gap-3">
+            <div className="mt-3 grid gap-2">
               {filtered.length === 0 ? <p className="text-sm text-zinc-400">No payments match that search.</p> : null}
               {filtered.map((payment) => {
                 const outgoing = sameAddress(payment.sender, address);
                 const assetName = payment.asset ?? "USDC";
                 const shown = `${payment.asset === "XLM" ? formatXlm(BigInt(payment.amount)) : formatUsdc(BigInt(payment.amount))} ${assetName}`;
                 return (
-                  <Link key={payment.id} href={`/tx/${payment.txHash}`} className="block rounded-[22px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c6f000]">
-                    <MaterialCard>
-                      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-zinc-500">{outgoing ? "Sent" : "Received"}</p>
-                      <p className="mt-2 text-lg font-semibold text-[#c6f000]">{shown}</p>
-                      <p className="mt-1 text-sm text-zinc-400">
-                        {outgoing ? `To ${shortAddress(payment.recipient)}` : `From ${shortAddress(payment.sender)}`}
-                      </p>
-                      {payment.note ? <p className="mt-2 text-sm text-white">{payment.note}</p> : null}
-                      <p className="mt-3 font-mono text-xs text-zinc-500">{shortAddress(payment.txHash)}</p>
-                    </MaterialCard>
+                  <Link
+                    key={payment.id}
+                    href={`/tx/${payment.txHash}`}
+                    className="block rounded-xl border border-white/10 bg-[#141816] px-3.5 py-2.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c6f000]"
+                  >
+                    <div className="flex items-baseline justify-between gap-3">
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-500">{outgoing ? "Sent" : "Received"}</p>
+                      <p className="text-sm font-semibold text-[#c6f000]">{shown}</p>
+                    </div>
+                    <p className="mt-0.5 truncate text-xs text-zinc-400">
+                      {outgoing ? `To ${shortAddress(payment.recipient)}` : `From ${shortAddress(payment.sender)}`}
+                      {payment.note ? ` · ${payment.note}` : ""}
+                    </p>
+                    <p className="mt-0.5 font-mono text-[11px] text-zinc-500">{shortAddress(payment.txHash)}</p>
                   </Link>
                 );
               })}

@@ -7,9 +7,15 @@ out
 *.log
 prisma/dev.db
 prisma/dev.db-journal
+dev.db
+*.db
+*.db-journal
 contracts/out
 contracts/cache
 contracts/broadcast
 contracts/lib
 contracts/contracts
 next-env.d.ts
+.vercel
+.env*
+.neon
