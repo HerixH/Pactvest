@@ -25,3 +25,8 @@ _deploy_nogit/
 .local/
 contracts/pactvest-escrow/target/
 
+# DoraHacks submission materials — local only, never commit
+docs/dorahacks-*
+docs/dorahacks-images/
+**/dorahacks*
+
