@@ -19,9 +19,9 @@ type WalletValue = {
 };
 
 const WalletContext = createContext<WalletValue | null>(null);
-const WALLET_CHOICE = "pactora-wallet-on";
-const WALLET_MODULE = "pactora-wallet-module";
-const WALLET_ADDRESS = "pactora-wallet-address";
+const WALLET_CHOICE = "pactvest-wallet-on";
+const WALLET_MODULE = "pactvest-wallet-module";
+const WALLET_ADDRESS = "pactvest-wallet-address";
 let started = false;
 
 function walletChosen() {

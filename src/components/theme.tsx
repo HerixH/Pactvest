@@ -8,7 +8,7 @@ const ThemeContext = createContext<{ theme: Theme; setTheme: (theme: Theme) => v
 
 function applyTheme(theme: Theme) {
   document.documentElement.classList.toggle("light", theme === "light");
-  window.localStorage.setItem("pactora-theme", theme);
+  window.localStorage.setItem("pactvest-theme", theme);
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "light" ? "#f6f7f2" : "#0b0d0a");
 }
 

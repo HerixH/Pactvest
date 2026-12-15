@@ -10,7 +10,7 @@ export async function payloadHash(value: unknown): Promise<string> {
 
 export function pactMessage(action: string, wallet: string, nonce: number, payload: string): string {
   return [
-    "Pactora v0.1",
+    "Pactvest v0.1",
     `Action: ${action}`,
     `Wallet: ${publicKey(wallet)}`,
     `Nonce: ${nonce}`,

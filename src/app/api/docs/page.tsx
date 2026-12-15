@@ -36,7 +36,7 @@ function stableStringify(value) {
 const payload = { description, budget };
 const nonce = Date.now();
 const message = [
-  "Pactora v0.1",
+  "Pactvest v0.1",
   "Action: structure",
   "Wallet: " + wallet,
   "Nonce: " + nonce,

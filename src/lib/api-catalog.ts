@@ -9,7 +9,7 @@ export const apiCatalog = {
     ttlMs: 10 * 60 * 1000,
     skewMs: 60 * 1000,
     lines: [
-      "Pactora v0.1",
+      "Pactvest v0.1",
       "Action: <action>",
       "Wallet: <Stellar public key>",
       "Nonce: <unix milliseconds>",

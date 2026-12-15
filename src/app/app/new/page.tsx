@@ -21,7 +21,7 @@ type Draft = { title: string; description: string; criteria: string; amount: str
 type KnownFreelancer = { wallet: string; name: string; email: string };
 
 const emptyDraft = (): Draft => ({ title: "", description: "", criteria: "", amount: "" });
-const draftKey = "pactora-draft-v1";
+const draftKey = "pactvest-draft-v1";
 
 type SavedDraft = {
   description: string;

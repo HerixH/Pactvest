@@ -1,4 +1,4 @@
-app = "pactora"
+app = "pactvest"
 primary_region = "iad"
 
 [build]
@@ -6,7 +6,7 @@ primary_region = "iad"
 [env]
   DATABASE_URL = "file:/data/sqlite.db"
   PORT = "8080"
-  APP_ORIGIN = "https://pactora.fly.dev"
+  APP_ORIGIN = "https://pactvest.fly.dev"
   HORIZON_URL = "https://horizon-testnet.stellar.org"
   SOROBAN_RPC_URL = "https://soroban-testnet.stellar.org"
   NEXT_PUBLIC_USDC_CODE = "USDC"
