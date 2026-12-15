@@ -1,8 +1,14 @@
 # Pactvest
 
+<p align="center">
+  <img src="docs/diagrams/hero-banner.svg" alt="Pactvest: AI advises. The client wallet pays on Stellar." width="100%" />
+</p>
+
 Pactvest is trust infrastructure for digital freelance work. A client and a freelancer agree on milestones. The freelancer submits evidence. An optional AI review checks that evidence against the criteria. **Only the client’s Stellar wallet can release funds**, and only when the client signs the payment.
 
-Live demo: [pactvest.vercel.app](https://pactvest.vercel.app) · Network: **Stellar testnet**
+**Live demo:** [pactvest.vercel.app](https://pactvest.vercel.app)  
+**Network:** Stellar testnet · Horizon `https://horizon-testnet.stellar.org`  
+**Repo:** open source · judges can clone and run
 
 ## The problem
 
@@ -19,7 +25,9 @@ Pactvest splits that into two lanes: judgment and settlement.
   <img src="docs/diagrams/judgment-settlement.svg" alt="Judgment stays with the app and AI; settlement only happens when the client signs on Stellar" width="920" />
 </p>
 
-AI can structure a deal and comment on deliverables. Settlement is a **Stellar payment the client signs**. In v0.1, USDC or XLM stays in the client wallet until that signature. No admin key can move those funds.
+<p align="center">
+  <img src="docs/diagrams/vs-traditional.svg" alt="Traditional escrow holds funds in a platform vault; Pactvest keeps funds in the client wallet until they sign" width="920" />
+</p>
 
 ## Who it is for
 
@@ -29,7 +37,13 @@ AI can structure a deal and comment on deliverables. Settlement is a **Stellar p
 | Freelancers | Clear criteria, submit evidence, public reputation from completed releases |
 | Builders | The same HTTP API the app uses for pacts, pay, verify, risk, and reputation |
 
-## What you can do today (v0.1)
+## Product constellation
+
+Six surfaces share one settlement rule: **only a signed Stellar payment moves value**.
+
+<p align="center">
+  <img src="docs/diagrams/product-constellation.svg" alt="Escrow and Pay move funds; Verify, Risk, Reputation, and API are advisory or builder surfaces" width="920" />
+</p>
 
 | Product | What it does | Moves funds? |
 | --- | --- | --- |
@@ -52,7 +66,7 @@ AI can structure a deal and comment on deliverables. Settlement is a **Stellar p
 The workflow is drawn as an orbit on purpose: agreement, delivery, and advice circle the product; **release** is the only step that touches money.
 
 <p align="center">
-  <img src="docs/diagrams/pact-orbit.svg" alt="Nine-step Pactvest orbit from agree through structure, submit, AI review, decide, release, and receipt" width="920" />
+  <img src="docs/diagrams/pact-orbit.svg" alt="Pactvest orbit workflow from agree through release and receipt" width="920" />
 </p>
 
 ### Step by step
@@ -69,24 +83,41 @@ The workflow is drawn as an orbit on purpose: agreement, delivery, and advice ci
 ### Where the money sits
 
 <p align="center">
-  <img src="docs/diagrams/wallet-holds.svg" alt="Timeline showing funds held in the client wallet until the client signs the Stellar payment" width="920" />
+  <img src="docs/diagrams/wallet-holds.svg" alt="Funds stay in the client wallet until the client signs" width="920" />
 </p>
 
 ### Milestone lifecycle
 
 <p align="center">
-  <img src="docs/diagrams/milestone-lifecycle.svg" alt="Open to submitted to released, with cancel and one-hour dispute branches" width="920" />
+  <img src="docs/diagrams/milestone-lifecycle.svg" alt="Open to submitted to released, with cancel and dispute branches" width="920" />
 </p>
 
 Dispute window: **one hour**. If both sides do not agree, the milestone returns to the client and nothing leaves that wallet.
 
+## Release sequence (the critical path)
+
+This is the only path that moves USDC or XLM. If the wallet refuses to sign, nothing is submitted.
+
+<p align="center">
+  <img src="docs/diagrams/release-sequence.svg" alt="Sequence: client approves, Pactvest returns XDR, wallet signs, Horizon settles, receipt stored" width="920" />
+</p>
+
 ## System map
 
 <p align="center">
-  <img src="docs/diagrams/system-map.svg" alt="Browser and wallet connect to Pactvest API; API uses Neon Postgres and Stellar Horizon testnet" width="920" />
+  <img src="docs/diagrams/system-map.svg" alt="Browser and wallet connect to Pactvest API; Neon Postgres and Horizon testnet" width="920" />
 </p>
 
 **Stack:** Next.js (App Router), React, Prisma, Neon Postgres, Stellar SDK + Wallets Kit, optional OpenAI, Vercel hosting.
+
+## Why Stellar
+
+| Need | Fit |
+| --- | --- |
+| Low-friction test payments | Friendbot XLM + Circle test USDC |
+| Clear settlement proof | Every release is a Horizon transaction judges can open |
+| Wallet UX freelancers already know | Freighter, Lobstr, and Stellar Wallets Kit |
+| Path to production money | Same product shape; swap Horizon, passphrase, and USDC issuer for mainnet later |
 
 ## Verify on Stellar
 
@@ -98,7 +129,6 @@ Judges should not trust screenshots alone. Confirm a real settlement:
 4. Open the in-app receipt at `/tx/<transaction_hash>`
 5. Follow the link to **Stellar Expert (testnet)** and check the payment operation
 
-**Horizon:** `https://horizon-testnet.stellar.org`  
 **Test USDC issuer (Circle):** `GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5`
 
 Every successful release produces a Horizon transaction you can open in the explorer. The receipt page is the hand-off between Pactvest and the public ledger.

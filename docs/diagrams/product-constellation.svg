@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" role="img" aria-labelledby="title">
+  <title id="title">Pactvest product constellation</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b0d0a"/>
+      <stop offset="100%" stop-color="#121612"/>
+    </linearGradient>
+    <linearGradient id="lime" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e4ff5e"/>
+      <stop offset="100%" stop-color="#c6f000"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="520" rx="28" fill="url(#bg)"/>
+  <text x="48" y="48" fill="#f4f4f5" font-family="Georgia, serif" font-size="26" font-weight="700">Product constellation</text>
+  <text x="48" y="76" fill="#a1a1aa" font-family="Segoe UI, sans-serif" font-size="14">Six surfaces. One settlement rule: only a signed Stellar payment moves value.</text>
+
+  <!-- Center hub -->
+  <circle cx="480" cy="290" r="70" fill="#1a2208" stroke="url(#lime)" stroke-width="2.5"/>
+  <text x="480" y="284" text-anchor="middle" fill="#c6f000" font-family="Georgia, serif" font-size="16" font-weight="700">PACTVEST</text>
+  <text x="480" y="308" text-anchor="middle" fill="#a1a1aa" font-family="Segoe UI, sans-serif" font-size="11">core API</text>
+
+  <!-- Spokes as faint lines -->
+  <g stroke="#c6f000" stroke-opacity=".25" stroke-width="1.5">
+    <line x1="480" y1="220" x2="480" y2="150"/>
+    <line x1="545" y1="250" x2="700" y2="170"/>
+    <line x1="545" y1="330" x2="700" y2="380"/>
+    <line x1="480" y1="360" x2="480" y2="430"/>
+    <line x1="415" y1="330" x2="260" y2="380"/>
+    <line x1="415" y1="250" x2="260" y2="170"/>
+  </g>
+
+  <!-- Products -->
+  <g font-family="Segoe UI, sans-serif">
+    <rect x="400" y="110" width="160" height="56" rx="14" fill="#1a1f1c" stroke="#c6f000" stroke-width="1.5"/>
+    <text x="480" y="134" text-anchor="middle" fill="#c6f000" font-size="11" letter-spacing="1">MOVES FUNDS</text>
+    <text x="480" y="154" text-anchor="middle" fill="#f4f4f5" font-size="15" font-weight="700">Escrow</text>
+
+    <rect x="680" y="140" width="160" height="56" rx="14" fill="#1a1f1c" stroke="#c6f00066"/>
+    <text x="760" y="164" text-anchor="middle" fill="#c6f000" font-size="11" letter-spacing="1">MOVES FUNDS</text>
+    <text x="760" y="184" text-anchor="middle" fill="#f4f4f5" font-size="15" font-weight="700">Pay</text>
+
+    <rect x="680" y="350" width="160" height="56" rx="14" fill="#1a1f1c" stroke="#ffffff22"/>
+    <text x="760" y="374" text-anchor="middle" fill="#71717a" font-size="11" letter-spacing="1">ADVISORY</text>
+    <text x="760" y="394" text-anchor="middle" fill="#f4f4f5" font-size="15" font-weight="700">Verify</text>
+
+    <rect x="400" y="420" width="160" height="56" rx="14" fill="#1a1f1c" stroke="#ffffff22"/>
+    <text x="480" y="444" text-anchor="middle" fill="#71717a" font-size="11" letter-spacing="1">ADVISORY</text>
+    <text x="480" y="464" text-anchor="middle" fill="#f4f4f5" font-size="15" font-weight="700">Risk</text>
+
+    <rect x="120" y="350" width="160" height="56" rx="14" fill="#1a1f1c" stroke="#ffffff22"/>
+    <text x="200" y="374" text-anchor="middle" fill="#71717a" font-size="11" letter-spacing="1">PUBLIC</text>
+    <text x="200" y="394" text-anchor="middle" fill="#f4f4f5" font-size="15" font-weight="700">Reputation</text>
+
+    <rect x="120" y="140" width="160" height="56" rx="14" fill="#1a1f1c" stroke="#ffffff22"/>
+    <text x="200" y="164" text-anchor="middle" fill="#71717a" font-size="11" letter-spacing="1">BUILDERS</text>
+    <text x="200" y="184" text-anchor="middle" fill="#f4f4f5" font-size="15" font-weight="700">API</text>
+  </g>
+</svg>
