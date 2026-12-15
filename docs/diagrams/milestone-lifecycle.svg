@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" role="img" aria-labelledby="title desc">
+  <title id="title">Milestone lifecycle</title>
+  <desc id="desc">Open to submitted to released, with cancel and dispute branches.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b0d0a"/>
+      <stop offset="100%" stop-color="#121612"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#c6f000"/>
+    </marker>
+    <marker id="arrowGray" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#71717a"/>
+    </marker>
+  </defs>
+  <rect width="960" height="420" rx="28" fill="url(#bg)"/>
+  <text x="48" y="48" fill="#f4f4f5" font-family="Georgia, 'Times New Roman', serif" font-size="26" font-weight="700">Milestone lifecycle</text>
+  <text x="48" y="76" fill="#a1a1aa" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">Happy path on the lime rail. Dispute gives both sides one hour.</text>
+
+  <!-- Main rail nodes -->
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+    <rect x="60" y="160" width="140" height="64" rx="16" fill="#1a1f1c" stroke="#c6f000" stroke-width="2"/>
+    <text x="130" y="188" text-anchor="middle" fill="#c6f000" font-size="11" letter-spacing="1">START</text>
+    <text x="130" y="210" text-anchor="middle" fill="#f4f4f5" font-size="16" font-weight="700">Open</text>
+
+    <line x1="200" y1="192" x2="250" y2="192" stroke="#c6f000" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="250" y="160" width="150" height="64" rx="16" fill="#1a1f1c" stroke="#ffffff33"/>
+    <text x="325" y="188" text-anchor="middle" fill="#a1a1aa" font-size="11" letter-spacing="1">FREELANCER</text>
+    <text x="325" y="210" text-anchor="middle" fill="#f4f4f5" font-size="16" font-weight="700">Submitted</text>
+
+    <line x1="400" y1="192" x2="450" y2="192" stroke="#c6f000" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="450" y="160" width="150" height="64" rx="16" fill="#1a1f1c" stroke="#ffffff33"/>
+    <text x="525" y="188" text-anchor="middle" fill="#a1a1aa" font-size="11" letter-spacing="1">OPTIONAL</text>
+    <text x="525" y="210" text-anchor="middle" fill="#f4f4f5" font-size="16" font-weight="700">Reviewed</text>
+
+    <line x1="600" y1="192" x2="650" y2="192" stroke="#c6f000" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="650" y="160" width="160" height="64" rx="16" fill="#1a2208" stroke="#c6f000" stroke-width="2"/>
+    <text x="730" y="188" text-anchor="middle" fill="#c6f000" font-size="11" letter-spacing="1">CLIENT SIGNS</text>
+    <text x="730" y="210" text-anchor="middle" fill="#c6f000" font-size="16" font-weight="700">Released</text>
+  </g>
+
+  <!-- Cancel branch -->
+  <path d="M130 224 V280 H325 V224" fill="none" stroke="#71717a" stroke-width="1.5" stroke-dasharray="5 5" marker-end="url(#arrowGray)"/>
+  <rect x="250" y="290" width="150" height="56" rx="14" fill="#18181b" stroke="#52525b"/>
+  <text x="325" y="324" text-anchor="middle" fill="#a1a1aa" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">Cancelled</text>
+  <text x="325" y="370" text-anchor="middle" fill="#71717a" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Client cancels before submit</text>
+
+  <!-- Dispute branch -->
+  <path d="M525 224 V280 H730 V224" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <rect x="650" y="290" width="160" height="56" rx="14" fill="#1c1917" stroke="#f59e0b66"/>
+  <text x="730" y="314" text-anchor="middle" fill="#fbbf24" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" letter-spacing="1">1 HOUR</text>
+  <text x="730" y="334" text-anchor="middle" fill="#fde68a" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">Disputed → Returned</text>
+  <text x="730" y="370" text-anchor="middle" fill="#71717a" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">No agreement → no funds leave</text>
+</svg>

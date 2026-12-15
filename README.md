@@ -1,23 +1,25 @@
 # Pactvest
 
-**Live demo:** [https://pactvest.vercel.app](https://pactvest.vercel.app)  
-**Network:** Stellar testnet  
-**Hackathon:** [Stellar Hacks: Full Orbit](https://dorahacks.io/hackathon/stellar-hacks-full-orbit) (Dec 2026)
-
 Pactvest is trust infrastructure for digital freelance work. A client and a freelancer agree on milestones. The freelancer submits evidence. An optional AI review checks that evidence against the criteria. **Only the client’s Stellar wallet can release funds**, and only when the client signs the payment.
 
-This README explains the problem, who the product is for, how a pact moves, what runs on Stellar today, and how to run the project locally or use the live demo.
+Live demo: [pactvest.vercel.app](https://pactvest.vercel.app) · Network: **Stellar testnet**
 
 ## The problem
 
-Remote work still leans on trust that the platform cannot prove:
+Remote work still leans on trust the platform cannot prove:
 
 - **Clients** fear paying for work that never ships, or that fails the brief
 - **Freelancers** fear finishing work and never getting paid
 - **Escrow intermediaries** add fees, delays, and a third party that holds the money
-- **AI “review” products** often decide outcomes without a clear settlement path
+- **AI review tools** often decide outcomes without a clear settlement path
 
-Pactvest keeps **judgment** and **settlement** separate. AI can structure a deal and comment on deliverables. Settlement happens only as a **Stellar payment the client signs**. In v0.1, USDC or XLM stays in the client wallet until that signature. No admin key can move those funds.
+Pactvest splits that into two lanes: judgment and settlement.
+
+<p align="center">
+  <img src="docs/diagrams/judgment-settlement.svg" alt="Judgment stays with the app and AI; settlement only happens when the client signs on Stellar" width="920" />
+</p>
+
+AI can structure a deal and comment on deliverables. Settlement is a **Stellar payment the client signs**. In v0.1, USDC or XLM stays in the client wallet until that signature. No admin key can move those funds.
 
 ## Who it is for
 
@@ -41,93 +43,65 @@ Pactvest keeps **judgment** and **settlement** separate. AI can structure a deal
 ### Honest scope
 
 - Runs on **Stellar testnet** only. Test USDC and test XLM have no cash value
-- Releases are **classic Stellar payment operations** signed by the client wallet (Freighter, Lobstr, and other wallets via Stellar Wallets Kit). v0.1 does **not** lock funds in a Soroban escrow contract yet; `NEXT_PUBLIC_ESCROW_ADDRESS` is reserved for that path
+- Releases are **classic Stellar payment operations** signed by the client wallet (Freighter, Lobstr, and others via Stellar Wallets Kit). v0.1 does **not** lock funds in a Soroban escrow contract yet; `NEXT_PUBLIC_ESCROW_ADDRESS` is reserved for that path
 - Without `OPENAI_API_KEY`, the app still runs: you edit milestones by hand, and automated review reports that AI is unavailable
 - Email receipts need `RESEND_API_KEY` and `MAIL_FROM`; without them, payments still settle on-chain and store locally
 
 ## How a pact moves
 
-```mermaid
-flowchart LR
-  A[Describe the work] --> B[Structure milestones]
-  B --> C[Client signs the agreement]
-  C --> D[Freelancer submits evidence]
-  D --> E[Optional AI review]
-  E --> F{Client decision}
-  F -->|Release| G[Client wallet signs Stellar payment]
-  F -->|Dispute| H[One-hour window to agree]
-  H -->|No agreement| I[Milestone returns to client<br/>no funds leave]
-  G --> J[Receipt + reputation]
-```
+The workflow is drawn as an orbit on purpose: agreement, delivery, and advice circle the product; **release** is the only step that touches money.
 
-### Milestone states (simplified)
+<p align="center">
+  <img src="docs/diagrams/pact-orbit.svg" alt="Nine-step Pactvest orbit from agree through structure, submit, AI review, decide, release, and receipt" width="920" />
+</p>
 
-```mermaid
-stateDiagram-v2
-  [*] --> Open: Agreement created
-  Open --> Submitted: Freelancer submits evidence
-  Open --> Cancelled: Client cancels before submit
-  Submitted --> Released: Client signs payment
-  Submitted --> Disputed: Either party disputes
-  Disputed --> Released: Parties agree and client pays
-  Disputed --> Returned: Window ends without agreement
-  Released --> [*]
-  Cancelled --> [*]
-  Returned --> [*]
-```
+### Step by step
+
+1. **Agree** – Client describes the work
+2. **Structure** – AI (or the client) breaks it into milestones with acceptance tests
+3. **Sign pact** – Client confirms the agreement in-app
+4. **Submit** – Freelancer posts evidence for a milestone
+5. **AI review** – Optional advisory check against the criteria (never moves funds)
+6. **Decide** – Client accepts, or either party opens a dispute
+7. **Release** – Client wallet signs the Stellar payment
+8. **Receipt** – Hash is stored; reputation updates; Stellar Expert can verify it
+
+### Where the money sits
+
+<p align="center">
+  <img src="docs/diagrams/wallet-holds.svg" alt="Timeline showing funds held in the client wallet until the client signs the Stellar payment" width="920" />
+</p>
+
+### Milestone lifecycle
+
+<p align="center">
+  <img src="docs/diagrams/milestone-lifecycle.svg" alt="Open to submitted to released, with cancel and one-hour dispute branches" width="920" />
+</p>
 
 Dispute window: **one hour**. If both sides do not agree, the milestone returns to the client and nothing leaves that wallet.
 
-## Architecture
+## System map
 
-```mermaid
-flowchart TB
-  subgraph Client["Browser"]
-    UI[Next.js app]
-    W[Stellar wallet]
-  end
-
-  subgraph App["Pactvest"]
-    API[App Router API routes]
-    AI[Optional OpenAI review]
-    DB[(Neon Postgres)]
-  end
-
-  subgraph Stellar["Stellar testnet"]
-    H[Horizon]
-    USDC[Test USDC]
-  end
-
-  UI --> API
-  UI --> W
-  W -->|signed XDR| API
-  API --> DB
-  API --> AI
-  API --> H
-  H --> USDC
-```
+<p align="center">
+  <img src="docs/diagrams/system-map.svg" alt="Browser and wallet connect to Pactvest API; API uses Neon Postgres and Stellar Horizon testnet" width="920" />
+</p>
 
 **Stack:** Next.js (App Router), React, Prisma, Neon Postgres, Stellar SDK + Wallets Kit, optional OpenAI, Vercel hosting.
 
-Settlement rule in one line: **the app prepares the payment; the wallet signs; Horizon accepts; Pactvest stores the receipt.**
-
 ## Verify on Stellar
 
-Judges can confirm settlement without trusting the UI alone:
+Judges should not trust screenshots alone. Confirm a real settlement:
 
-1. Open the [live demo](https://pactvest.vercel.app), connect a **testnet** wallet, and complete a Pay or milestone release
-2. Open the receipt at `/tx/<hash>`
-3. Follow the Stellar Expert link (testnet explorer) for that hash
+1. Open [pactvest.vercel.app](https://pactvest.vercel.app)
+2. Connect a wallet on **Stellar testnet**
+3. Complete **Pay** or release a milestone from Escrow
+4. Open the in-app receipt at `/tx/<transaction_hash>`
+5. Follow the link to **Stellar Expert (testnet)** and check the payment operation
 
-Horizon endpoint used by the app: `https://horizon-testnet.stellar.org`  
-Test USDC issuer (Circle testnet): `GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5`
+**Horizon:** `https://horizon-testnet.stellar.org`  
+**Test USDC issuer (Circle):** `GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5`
 
-After you produce a transaction, paste a few hashes here for judges (optional but helpful):
-
-| Purpose | Hash |
-| --- | --- |
-| Sample Pay / release | _add after your demo run_ |
-| Sample Pay / release | _add after your demo run_ |
+Every successful release produces a Horizon transaction you can open in the explorer. The receipt page is the hand-off between Pactvest and the public ledger.
 
 ## How to run
 
@@ -163,7 +137,7 @@ Fill `.env` (never commit secrets):
 | `HORIZON_URL` | No | Defaults to `https://horizon-testnet.stellar.org` |
 | `USDC_CODE` / `USDC_ISSUER` | No | Defaults to Circle testnet USDC |
 | `OPENAI_API_KEY` | No | Milestone structure + evidence review |
-| `APP_ORIGIN` | No | Defaults for local links; set to your public URL in production |
+| `APP_ORIGIN` | No | Local links; set to your public URL in production |
 | `RESEND_API_KEY` / `MAIL_FROM` | No | Email receipts |
 
 Apply schema, then start:
@@ -179,27 +153,28 @@ npm run dev
 2. Connect a wallet on **Stellar testnet**
 3. Fund with Friendbot; for USDC, add the trustline and use the Circle faucet (links are in the Pay UI)
 4. Create a pact under Escrow, or send a payment under Pay
-5. Confirm the hash on Stellar Expert from the receipt page
+5. Confirm the transaction on Stellar Expert from the receipt page
 
 Preview the pay processing overlay without sending: `/pay?preview=processing`
 
 ## Repository map
 
 ```text
-src/app/          App Router pages and API routes
-src/components/   UI (wallet, loaders, receipts)
-src/lib/          Stellar, Prisma, risk, pay, content
-prisma/           Schema and Postgres migrations
-public/brand/     Mark and brand assets
+src/app/           App Router pages and API routes
+src/components/    UI (wallet, loaders, receipts)
+src/lib/           Stellar, Prisma, risk, pay, content
+prisma/            Schema and Postgres migrations
+docs/diagrams/     README workflow artwork
+public/brand/      Mark and brand assets
 ```
 
 Useful routes:
 
-- `/app` – escrow dashboard  
-- `/app/new` – new pact  
-- `/pay` – direct payment  
-- `/verify`, `/risk`, `/reputation`  
-- `/api` and `/api/docs` – HTTP surface  
+- `/app` – escrow dashboard
+- `/app/new` – new pact
+- `/pay` – direct payment
+- `/verify`, `/risk`, `/reputation`
+- `/api` and `/api/docs` – HTTP surface
 
 ## License and disclaimer
 

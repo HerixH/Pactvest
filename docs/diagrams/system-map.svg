@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" role="img" aria-labelledby="title desc">
+  <title id="title">Pactvest system map</title>
+  <desc id="desc">Browser and wallet talk to Pactvest API; API talks to Neon and Stellar Horizon; optional OpenAI for review.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080a08"/>
+      <stop offset="100%" stop-color="#121612"/>
+    </linearGradient>
+    <linearGradient id="lime" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e4ff5e"/>
+      <stop offset="100%" stop-color="#c6f000"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="520" rx="28" fill="url(#bg)"/>
+  <text x="48" y="48" fill="#f4f4f5" font-family="Georgia, 'Times New Roman', serif" font-size="26" font-weight="700">System map</text>
+  <text x="48" y="76" fill="#a1a1aa" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">Prepare off-chain. Sign in the wallet. Settle on Horizon. Persist the receipt.</text>
+
+  <!-- Layer labels -->
+  <text x="48" y="120" fill="#71717a" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" letter-spacing="2">EDGE</text>
+  <rect x="48" y="132" width="280" height="120" rx="18" fill="#1a1f1c" stroke="#ffffff14"/>
+  <text x="72" y="168" fill="#f4f4f5" font-family="Georgia, 'Times New Roman', serif" font-size="18">Next.js app</text>
+  <text x="72" y="196" fill="#a1a1aa" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">Escrow · Pay · Verify · Risk</text>
+  <text x="72" y="220" fill="#a1a1aa" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">Reputation · API docs</text>
+
+  <rect x="352" y="132" width="240" height="120" rx="18" fill="#1a2208" stroke="#c6f00055"/>
+  <text x="376" y="168" fill="#c6f000" font-family="Georgia, 'Times New Roman', serif" font-size="18">Stellar wallet</text>
+  <text x="376" y="196" fill="#d4d4d8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">Freighter · Lobstr · Kit</text>
+  <text x="376" y="220" fill="#d4d4d8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">Signs payment XDR</text>
+
+  <text x="48" y="290" fill="#71717a" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" letter-spacing="2">PACTVEST</text>
+  <rect x="48" y="302" width="544" height="100" rx="18" fill="#1a1f1c" stroke="#ffffff14"/>
+  <text x="72" y="340" fill="#f4f4f5" font-family="Georgia, 'Times New Roman', serif" font-size="18">API routes + Prisma</text>
+  <text x="72" y="368" fill="#a1a1aa" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">Build payment · verify signature · store pact / receipt · optional OpenAI review</text>
+
+  <text x="640" y="120" fill="#71717a" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" letter-spacing="2">DATA</text>
+  <rect x="640" y="132" width="272" height="120" rx="18" fill="#1a1f1c" stroke="#ffffff14"/>
+  <text x="664" y="178" fill="#f4f4f5" font-family="Georgia, 'Times New Roman', serif" font-size="18">Neon Postgres</text>
+  <text x="664" y="210" fill="#a1a1aa" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">Pacts · payments · profiles</text>
+
+  <text x="640" y="290" fill="#71717a" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" letter-spacing="2">CHAIN</text>
+  <rect x="640" y="302" width="272" height="100" rx="18" fill="#1a2208" stroke="#c6f00066"/>
+  <text x="664" y="340" fill="#c6f000" font-family="Georgia, 'Times New Roman', serif" font-size="18">Horizon testnet</text>
+  <text x="664" y="368" fill="#d4d4d8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">Submit · confirm · explore</text>
+
+  <!-- Flow arrows as simple lines -->
+  <path d="M188 252 V302" stroke="#c6f000" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <path d="M472 252 V302" stroke="#c6f000" stroke-width="1.5"/>
+  <path d="M592 352 H640" stroke="#c6f000" stroke-width="1.5"/>
+  <path d="M776 252 V302" stroke="#ffffff44" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+  <rect x="48" y="430" width="864" height="60" rx="16" fill="#141816" stroke="#c6f00033"/>
+  <text x="72" y="466" fill="#c6f000" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700">Settlement rule:</text>
+  <text x="210" y="466" fill="#e4e4e7" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15">app prepares → wallet signs → Horizon accepts → Pactvest stores the receipt</text>
+</svg>

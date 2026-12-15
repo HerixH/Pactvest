@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360" role="img" aria-labelledby="title desc">
+  <title id="title">Funds stay in the client wallet until release</title>
+  <desc id="desc">Timeline showing USDC or XLM remaining in the client wallet through agreement and review, then leaving only after a signed Stellar payment.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0b0d0a"/>
+      <stop offset="100%" stop-color="#141816"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2a2f2b"/>
+      <stop offset="72%" stop-color="#3a4a20"/>
+      <stop offset="72%" stop-color="#c6f000"/>
+      <stop offset="100%" stop-color="#e4ff5e"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="360" rx="28" fill="url(#bg)"/>
+  <text x="48" y="52" fill="#f4f4f5" font-family="Georgia, 'Times New Roman', serif" font-size="26" font-weight="700">Custody in v0.1</text>
+  <text x="48" y="82" fill="#a1a1aa" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">USDC / XLM never sits in a Pactvest hot wallet. The client holds it until they sign.</text>
+
+  <!-- Wallet card -->
+  <rect x="48" y="120" width="220" height="180" rx="20" fill="#1a1f1c" stroke="#c6f00066" stroke-width="1.5"/>
+  <text x="68" y="158" fill="#c6f000" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" letter-spacing="2">CLIENT WALLET</text>
+  <text x="68" y="198" fill="#f4f4f5" font-family="Georgia, 'Times New Roman', serif" font-size="28">USDC · XLM</text>
+  <text x="68" y="232" fill="#a1a1aa" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">Stellar testnet account</text>
+  <text x="68" y="270" fill="#71717a" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">No admin key can move this</text>
+
+  <!-- Timeline -->
+  <text x="310" y="140" fill="#a1a1aa" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" letter-spacing="1.5">FUNDS TIMELINE</text>
+  <rect x="310" y="170" width="600" height="28" rx="14" fill="#1a1f1c"/>
+  <rect x="310" y="170" width="600" height="28" rx="14" fill="url(#bar)" opacity=".95"/>
+  <text x="330" y="189" fill="#0b0d0a" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700">Held by client</text>
+  <text x="780" y="189" fill="#0b0d0a" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700">Paid</text>
+
+  <!-- Markers -->
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#d4d4d8">
+    <line x1="360" y1="210" x2="360" y2="230" stroke="#52525b"/>
+    <text x="360" y="250" text-anchor="middle">Pact opens</text>
+    <line x1="520" y1="210" x2="520" y2="230" stroke="#52525b"/>
+    <text x="520" y="250" text-anchor="middle">Evidence in</text>
+    <line x1="680" y1="210" x2="680" y2="230" stroke="#52525b"/>
+    <text x="680" y="250" text-anchor="middle">AI advises</text>
+    <line x1="820" y1="210" x2="820" y2="230" stroke="#c6f000"/>
+    <text x="820" y="250" text-anchor="middle" fill="#c6f000">Client signs</text>
+  </g>
+
+  <text x="310" y="300" fill="#71717a" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">Dispute without agreement → milestone returns to the client. Still no transfer.</text>
+</svg>
