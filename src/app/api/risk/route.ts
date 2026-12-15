@@ -50,3 +50,20 @@ export async function POST(request: Request) {
     return toErrorResponse(error);
   }
 }
+
+const clearSchema = z.object({
+  wallet: z.string(),
+  nonce: z.number().int(),
+  signature: z.string(),
+});
+
+export async function DELETE(request: Request) {
+  try {
+    const body = clearSchema.parse(await request.json());
+    const signer = await assertSignature("risk-clear", body.wallet, body.nonce, { clear: true }, body.signature);
+    const result = await prisma.riskRecord.deleteMany({ where: { wallet: signer } });
+    return NextResponse.json({ ok: true, cleared: result.count });
+  } catch (error) {
+    return toErrorResponse(error);
+  }
+}

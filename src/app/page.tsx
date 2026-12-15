@@ -27,14 +27,16 @@ export default async function HomePage() {
           The trust infrastructure for digital commerce.
         </p>
         <p className="mt-5 max-w-2xl text-sm leading-6 text-zinc-400 sm:text-base">
-          Pactvest saves the agreement as milestones. AI can structure the deal and review the work, and that review never moves funds. USDC or XLM stays in the client wallet until the client signs the release on Stellar.
+          AI can review evidence; it never moves money. Clients lock USDC or XLM in Soroban escrow, freelancers submit work, and only a
+          client wallet signature releases or refunds. Disputes need matching votes. Every payout leaves a receipt you can open on Stellar
+          testnet. Agent advice is a separate x402 purchase and never touches escrow.
         </p>
         <div className="mt-8 flex w-full max-w-md flex-col gap-3 sm:max-w-none sm:flex-row sm:justify-center">
           <Link href="/app/new" className="rounded-xl bg-[#c6f000] px-6 py-3.5 text-center text-sm font-semibold text-black">
             Start a pact
           </Link>
           <Link href="/app" className="rounded-xl border border-[#c6f000]/50 px-6 py-3.5 text-center text-sm font-semibold text-[#c6f000]">
-            Open escrow
+            Open pacts
           </Link>
         </div>
       </section>
@@ -48,7 +50,8 @@ export default async function HomePage() {
           <div className="relative text-left">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white">Settlement</p>
             <p className="mt-2 max-w-xl text-sm leading-6 text-zinc-400">
-              USDC or XLM stays in that wallet until the client agrees to the milestone.
+              Funds lock in Soroban. Freelancers submit evidence. Clients release, refund, or dispute. AI never moves money. Live totals
+              below come from completed releases and Pay receipts on this deployment.
             </p>
             <PlatformFacts className="mt-6 border-t border-white/10 pt-5" stats={stats} />
           </div>
@@ -82,28 +85,30 @@ export default async function HomePage() {
           </div>
         </MaterialCard>
         <MaterialCard highlight>
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-zinc-400">Escrow</p>
-          <p className="mt-1 text-lg font-semibold text-white">Stablecoins stay locked</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-zinc-400">Soroban</p>
+          <p className="mt-1 text-lg font-semibold text-white">Funds lock on chain</p>
           <div className="py-8">
             <IconBadge>
               <Mark className="h-10 w-10" />
             </IconBadge>
             <p className="mt-4 text-center text-sm text-zinc-300">
-              Testnet USDC or XLM stays in the client wallet until they release a milestone.
+              Testnet USDC or XLM locks in the Pactvest Soroban contract until the client signs a release.
             </p>
           </div>
           <Link href="/app" className="mt-auto flex w-full items-center justify-center rounded-xl bg-[#c6f000] px-4 py-3 text-sm font-semibold text-black">
-            Open escrow
+            Open pacts
           </Link>
         </MaterialCard>
         <MaterialCard>
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-zinc-500">Release</p>
-          <p className="mt-1 text-lg font-semibold text-white">Client approves payment</p>
+          <p className="mt-1 text-lg font-semibold text-white">Client signs on Stellar</p>
           <div className="py-8">
             <IconBadge>
               <NodesIcon />
             </IconBadge>
-            <p className="mt-4 text-center text-sm text-zinc-400">Pactvest asks if the work was delivered. Agreeing releases it from your wallet.</p>
+            <p className="mt-4 text-center text-sm text-zinc-400">
+              AI can advise. Only the client wallet release moves funds out of Soroban.
+            </p>
           </div>
         </MaterialCard>
         </div>

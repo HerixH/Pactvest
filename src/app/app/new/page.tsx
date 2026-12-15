@@ -284,7 +284,7 @@ export default function NewPactPage() {
     };
 
     setBusy(true);
-    setNotice(`Sign the agreement in your wallet. ${asset} stays there until you release a milestone.`);
+    setNotice(`Sign the agreement in your wallet. Next you lock ${asset} in Soroban escrow, then release each milestone.`);
     try {
       const signed = await signedBody(signMessageAsync, "save-pact", address, payload);
       const result = await postJson<{ pactId: number }>("/api/pacts", { ...payload, ...signed });
@@ -301,7 +301,7 @@ export default function NewPactPage() {
     <main className="mx-auto max-w-3xl px-4 pt-8 pb-16 sm:px-5 md:pb-24">
       <h1 className="font-display text-[clamp(2.75rem,12vw,4.5rem)] uppercase leading-none text-white">New pact</h1>
       <p className="mt-4 max-w-xl text-sm leading-6 text-zinc-400">
-        Describe the work and shape the milestones. USDC or XLM stays in your wallet until you release a milestone.
+        Describe the work and shape the milestones. After you sign, lock USDC or XLM in Soroban escrow, then release each milestone.
       </p>
       <ol className="mt-6 grid gap-2 sm:grid-cols-3">
         {["Describe", "Shape", "Sign"].map((step, index) => {
@@ -459,7 +459,7 @@ export default function NewPactPage() {
                 ))}
               </ul>
               <p className="mt-3 text-sm text-zinc-300">
-                Signing records the agreement. {showAmount(total)} {asset} stays in your wallet until you release a milestone. The AI review never sends it.
+                Signing records the agreement. Next you lock {showAmount(total)} {asset} in Soroban escrow. The AI review never moves it.
               </p>
               {asset === "USDC" && balance !== undefined ? (
                 <p className={`mt-2 text-sm ${balance >= total ? "text-zinc-400" : "text-orange-200"}`}>

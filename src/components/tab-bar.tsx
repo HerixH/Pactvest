@@ -7,9 +7,8 @@ import { FAUCETS } from "@/lib/config";
 
 const tabs = [
   { href: "/", label: "Home", match: (path: string) => path === "/" },
-  { href: "/app", label: "Escrow", match: (path: string) => path.startsWith("/app") },
+  { href: "/app", label: "Pacts", match: (path: string) => path.startsWith("/app") },
   { href: "/pay", label: "Pay", match: (path: string) => path.startsWith("/pay") },
-  { href: "/verify", label: "Verify", match: (path: string) => path.startsWith("/verify") },
 ] as const;
 
 export function TabBar() {
@@ -30,11 +29,17 @@ export function TabBar() {
         <div className="fixed inset-x-3 z-50 rounded-2xl border border-white/10 bg-[#141816] p-3 shadow-2xl md:hidden bottom-[calc(4.75rem+env(safe-area-inset-bottom))]">
           <p className="px-2 pb-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-zinc-500">More</p>
           <div className="grid gap-1">
+            <MoreLink href="/verify" onClick={() => setMore(false)}>
+              Verify
+            </MoreLink>
             <MoreLink href="/risk" onClick={() => setMore(false)}>
               Risk
             </MoreLink>
             <MoreLink href="/reputation" onClick={() => setMore(false)}>
               Reputation
+            </MoreLink>
+            <MoreLink href="/agent" onClick={() => setMore(false)}>
+              Agent
             </MoreLink>
             <MoreLink href="/api" onClick={() => setMore(false)}>
               API
@@ -67,7 +72,7 @@ export function TabBar() {
         className="fixed inset-x-0 bottom-0 z-50 border-t border-white/10 bg-[#0b0d0a]/85 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
         aria-label="App"
       >
-        <div className="grid grid-cols-5">
+        <div className="grid grid-cols-4">
           {tabs.map((tab) => {
             const active = tab.match(pathname);
             return (
@@ -124,7 +129,7 @@ function MoreLink({
   );
 }
 
-function TabIcon({ name }: { name: "Home" | "Escrow" | "Pay" | "Verify" }) {
+function TabIcon({ name }: { name: "Home" | "Pacts" | "Pay" }) {
   const className = "h-6 w-6";
   if (name === "Home") {
     return (
@@ -138,14 +143,6 @@ function TabIcon({ name }: { name: "Home" | "Escrow" | "Pay" | "Verify" }) {
       <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
         <path d="M5 8h14v10H5z" />
         <path d="M5 12h14M15 15h2" strokeLinecap="round" />
-      </svg>
-    );
-  }
-  if (name === "Verify") {
-    return (
-      <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-        <path d="m8 12 2.5 2.5L16 9" strokeLinecap="round" strokeLinejoin="round" />
-        <circle cx="12" cy="12" r="8" />
       </svg>
     );
   }

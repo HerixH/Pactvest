@@ -1,0 +1,31 @@
+name: Build escrow WASM
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "contracts/pactvest-escrow/**"
+      - ".github/workflows/escrow-wasm.yml"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32v1-none
+      - name: Install Stellar CLI
+        run: |
+          curl -L --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/stellar/stellar-cli/main/install.sh | bash
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+      - name: Build contract
+        run: stellar contract build --manifest-path contracts/pactvest-escrow/Cargo.toml
+      - name: Upload WASM
+        uses: actions/upload-artifact@v4
+        with:
+          name: pactvest-escrow-wasm
+          path: |
+            contracts/pactvest-escrow/target/wasm32v1-none/release/pactvest_escrow.wasm
+            contracts/pactvest-escrow/target/wasm32-unknown-unknown/release/pactvest_escrow.wasm

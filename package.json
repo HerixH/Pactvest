@@ -11,7 +11,9 @@
     "postinstall": "prisma generate",
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate deploy",
-    "prisma:push": "prisma db push"
+    "prisma:push": "prisma db push",
+    "escrow:build": "stellar contract build --manifest-path contracts/pactvest-escrow/Cargo.toml",
+    "escrow:deploy": "node scripts/deploy-escrow.mjs"
   },
   "dependencies": {
     "@creit.tech/stellar-wallets-kit": "^2.8.0",
@@ -21,6 +23,9 @@
     "@neon/realtime-react": "^0.2.0",
     "@prisma/client": "^6.19.0",
     "@stellar/stellar-sdk": "^17.0.0",
+    "@x402/core": "^2.34.0",
+    "@x402/next": "^2.34.0",
+    "@x402/stellar": "^2.34.0",
     "next": "^16.0.7",
     "pg": "^8.23.1",
     "qrcode": "^1.5.4",

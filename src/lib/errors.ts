@@ -12,6 +12,9 @@ export function errorText(error: unknown): string {
   if (message === "Failed to fetch") {
     return "Could not reach Pactvest. Refresh the page and try again.";
   }
+  if (/Can't reach database server|database server is running|P1001|Database is waking up/i.test(message)) {
+    return "Database is waking up. Wait a few seconds and try again.";
+  }
   if (/closed the modal/i.test(message)) return "Wallet window closed.";
   if (message) return message;
   return "Something went wrong";

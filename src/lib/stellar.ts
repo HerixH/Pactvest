@@ -32,6 +32,25 @@ export function horizon() {
   return new Horizon.Server(horizonUrl());
 }
 
+export async function withHorizonRetry<T>(run: () => Promise<T>, attempts = 4): Promise<T> {
+  let last: unknown;
+  for (let attempt = 1; attempt <= attempts; attempt += 1) {
+    try {
+      return await run();
+    } catch (error) {
+      last = error;
+      const status =
+        typeof error === "object" && error && "response" in error
+          ? (error as { response?: { status?: number } }).response?.status
+          : undefined;
+      if (status === 404) throw error;
+      if (attempt === attempts) break;
+      await new Promise((resolve) => setTimeout(resolve, attempt * 1200));
+    }
+  }
+  throw last instanceof Error ? last : new Error("Horizon could not be reached.");
+}
+
 export function usdcAsset() {
   return new Asset(usdcCode(), usdcIssuer());
 }

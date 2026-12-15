@@ -36,6 +36,30 @@ export function WaitingLabel({ children = "Waiting for wallet…" }: { children?
   );
 }
 
+export function BrandLoader({
+  title = "Loading",
+  detail,
+  className = "",
+}: {
+  title?: string;
+  detail?: string;
+  className?: string;
+}) {
+  return (
+    <div className={`flex flex-col items-start gap-4 sm:flex-row sm:items-center ${className}`}>
+      <span className="loader-mark h-16 w-16 shrink-0 sm:h-[4.5rem] sm:w-[4.5rem]">
+        <span className="loader-ring" aria-hidden="true" />
+        <Mark className="loader-mark-pulse h-10 w-10 sm:h-12 sm:w-12" />
+      </span>
+      <div className="min-w-0">
+        <Logo className="h-8 w-auto" titleClassName="text-xl sm:text-2xl" />
+        <p className="mt-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#c6f000]">{title}</p>
+        {detail ? <p className="mt-2 text-sm leading-6 text-zinc-300">{detail}</p> : null}
+      </div>
+    </div>
+  );
+}
+
 export function WalletConfirmNotice({ message }: { message: string }) {
   return (
     <div className="mt-4 overflow-hidden rounded-[22px] border border-[#c6f000]/35 bg-[#141816] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.05)] sm:p-6">

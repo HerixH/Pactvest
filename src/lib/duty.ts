@@ -5,10 +5,12 @@ export function partyOpen(statuses: ReadonlyArray<bigint | number> | undefined, 
 }
 
 export function duty(status: number, isClient: boolean, isFreelancer: boolean): string | null {
+  if (isClient && status === 0) return "Lock funds in the Soroban escrow so this pact is funded on-chain.";
+  if (isFreelancer && status === 0) return "Waiting for the client to lock funds in escrow.";
   if (isFreelancer && status === 1) return "Submit evidence for this milestone.";
-  if (isClient && status === 2) return "Pactvest is asking if this was delivered. Agree to release payment.";
-  if (isClient && status === 1) return "You can release this milestone now, or wait for the freelancer to deliver.";
-  if (isFreelancer && status === 2) return "Waiting for the client to release payment.";
-  if ((isClient || isFreelancer) && status === 5) return "Agree within the hour, or this milestone returns to the client.";
+  if (isClient && status === 1) return "Waiting for the freelancer to submit evidence, or you can release now.";
+  if (isClient && status === 2) return "Evidence is in. Accept and release, or decline and dispute.";
+  if (isFreelancer && status === 2) return "Waiting for the client to accept and release payment.";
+  if ((isClient || isFreelancer) && status === 5) return "Dispute open. Vote, then wait for the other party to match.";
   return null;
 }

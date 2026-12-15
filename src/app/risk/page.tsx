@@ -8,7 +8,7 @@ import { MaterialCard } from "@/components/material-card";
 import { WalletButton } from "@/components/wallet-button";
 import { WaitingLabel } from "@/components/mark";
 import { Button, Field } from "@/components/ui";
-import { postJson } from "@/lib/client-api";
+import { deleteJson, postJson } from "@/lib/client-api";
 import { errorText } from "@/lib/errors";
 import { shortAddress } from "@/lib/format";
 import { signedBody } from "@/lib/sign";
@@ -32,6 +32,8 @@ export default function RiskPage() {
   const { signMessageAsync } = useSignMessage();
   const [subject, setSubject] = useState("");
   const [busy, setBusy] = useState(false);
+  const [clearing, setClearing] = useState(false);
+  const [confirmClear, setConfirmClear] = useState(false);
   const [step, setStep] = useState<"sign" | "read" | "idle">("idle");
   const [notice, setNotice] = useState("");
   const [formOpen, setFormOpen] = useState(true);
@@ -94,6 +96,48 @@ export default function RiskPage() {
     }
   }
 
+  function saveReads() {
+    const blob = new Blob(
+      [
+        JSON.stringify(
+          {
+            wallet: address,
+            exportedAt: new Date().toISOString(),
+            readings: history,
+          },
+          null,
+          2,
+        ),
+      ],
+      { type: "application/json" },
+    );
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `pactvest-risk-${address?.slice(0, 8) ?? "reads"}.json`;
+    link.click();
+    URL.revokeObjectURL(url);
+    setNotice("Saved readings as a JSON file.");
+  }
+
+  async function clearReads() {
+    if (!address || clearing) return;
+    setClearing(true);
+    setNotice("");
+    try {
+      const signed = await signedBody(signMessageAsync, "risk-clear", address, { clear: true });
+      const result = await deleteJson<{ cleared: number }>("/api/risk", signed);
+      setHistory([]);
+      setCurrent(null);
+      setConfirmClear(false);
+      setNotice(result.cleared > 0 ? `Cleared ${result.cleared} saved reading${result.cleared === 1 ? "" : "s"}.` : "No saved readings to clear.");
+    } catch (error) {
+      setNotice(errorText(error));
+    } finally {
+      setClearing(false);
+    }
+  }
+
   return (
     <main className="mx-auto max-w-3xl px-4 pt-8 pb-16 sm:px-5">
       <h1 className="font-display text-[clamp(2.5rem,10vw,4.5rem)] uppercase leading-none text-white">Risk</h1>
@@ -139,8 +183,31 @@ export default function RiskPage() {
 
       {history.length > 0 ? (
         <div className="mt-6 grid gap-2">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-zinc-500">Earlier readings</p>
-          <p className="text-sm leading-6 text-zinc-400">Opening one reads Horizon again. The saved level stays on the row.</p>
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-zinc-500">Earlier readings</p>
+              <p className="mt-1 text-sm leading-6 text-zinc-400">Opening one reads Horizon again. The saved level stays on the row.</p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <Button type="button" variant="ghost" disabled={clearing} onClick={saveReads}>
+                Save reads
+              </Button>
+              {confirmClear ? (
+                <>
+                  <Button type="button" variant="danger" disabled={clearing} onClick={() => void clearReads()}>
+                    {clearing ? <WaitingLabel>Clearing…</WaitingLabel> : `Clear ${history.length}`}
+                  </Button>
+                  <Button type="button" variant="ghost" disabled={clearing} onClick={() => setConfirmClear(false)}>
+                    Cancel
+                  </Button>
+                </>
+              ) : (
+                <Button type="button" variant="ghost" disabled={clearing} onClick={() => setConfirmClear(true)}>
+                  Clear
+                </Button>
+              )}
+            </div>
+          </div>
           {history.map((check) => (
             <button
               key={check.id}

@@ -25,7 +25,7 @@ export default function TermsPage() {
       </InfoSection>
       <InfoSection title="How escrow works">
         <p>
-          The client signs the pact. The chosen asset stays in that wallet. The freelancer can submit evidence. The client can release a funded or submitted milestone,
+          The client signs the pact, then locks the chosen asset in Soroban escrow when configured. The freelancer can submit evidence. The client can release a funded or submitted milestone,
           or cancel a milestone that has not been submitted. Either party can dispute an open or submitted milestone. The parties then have one hour to agree. If they do not, the milestone returns to the client. The asset never left that wallet.
           This version has no arbitrator and no administrator who can take the funds out.
         </p>

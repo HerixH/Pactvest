@@ -7,7 +7,7 @@ import { WalletButton } from "@/components/wallet-button";
 
 const links = [
   { href: "/#flow", label: "Flow" },
-  { href: "/app", label: "Escrow" },
+  { href: "/app", label: "Pacts" },
   { href: "/pay", label: "Pay" },
   { href: "/verify", label: "Verify" },
   { href: "/risk", label: "Risk" },

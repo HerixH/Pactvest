@@ -166,6 +166,6 @@ export const pactEscrowAbi = [
   { type: "error", name: "EmptyEvidence", inputs: [] },
 ] as const;
 
-export const MILESTONE_STATUS = ["None", "Funded", "Submitted", "Released", "Refunded", "Disputed"] as const;
+export const MILESTONE_STATUS = ["Unlocked", "Funded", "Submitted", "Released", "Refunded", "Disputed"] as const;
 
 export type MilestoneStatusName = (typeof MILESTONE_STATUS)[number];

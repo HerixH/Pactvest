@@ -4,6 +4,7 @@ import { isPublicKey, publicKey } from "@/lib/account";
 import { closeExpiredDisputes } from "@/lib/dispute-close";
 import { assertSignature } from "@/lib/auth";
 import { usdcIssuer } from "@/lib/config";
+import { escrowEnabled } from "@/lib/escrow";
 import { toErrorResponse } from "@/lib/http";
 import { prisma } from "@/lib/prisma";
 import { isEmail } from "@/lib/format";
@@ -89,6 +90,8 @@ export async function POST(request: Request) {
     });
 
     const termsHash = termsHashOf({ title: body.title, summary: body.summary, milestones: ordered });
+    const lockOnChain = escrowEnabled();
+    const initialStatus = lockOnChain ? 0 : 1;
     const [clientProfile, freelancerProfile] = await Promise.all([
       prisma.profile.findUnique({ where: { wallet: client } }),
       prisma.profile.findUnique({ where: { wallet: freelancer } }),
@@ -113,7 +116,7 @@ export async function POST(request: Request) {
           termsHash,
           asset: body.asset,
           ...names,
-          milestones: { create: ordered.map((milestone) => ({ ...milestone, status: 1 })) },
+          milestones: { create: ordered.map((milestone) => ({ ...milestone, status: initialStatus })) },
         },
       });
     });
@@ -124,16 +127,22 @@ export async function POST(request: Request) {
     const units = ordered.reduce((sum, milestone) => sum + BigInt(milestone.amount), 0n);
     const total = body.asset === "XLM" ? formatXlm(units) : formatUsdc(units);
     const asset = body.asset;
+    const clientCopy = lockOnChain
+      ? `You opened "${body.title}" with ${freelancerLabel} for ${total} ${asset}.\n\nOpen ${link}\nNext: lock ${asset} in the Soroban escrow so the freelancer can see funds are held.`
+      : `You opened "${body.title}" with ${freelancerLabel} for ${total} ${asset}.\n\nOpen ${link}\n${asset} stays in your wallet until you release a milestone.`;
+    const freelancerCopy = lockOnChain
+      ? `${clientLabel} named you on "${body.title}" for ${total} ${asset}.\n\nOpen ${link}\nFunds move into Soroban escrow when the client locks them, then release when they approve work.`
+      : `${clientLabel} named you on "${body.title}" for ${total} ${asset}.\n\nOpen ${link}\nConnect ${freelancer} to submit evidence. Payment moves when the client releases a milestone.`;
     const [clientMailed, freelancerMailed] = await Promise.all([
       sendMail({
         to: names.clientEmail,
         subject: `You opened ${body.title}`,
-        text: `You opened "${body.title}" with ${freelancerLabel} for ${total} ${asset}.\n\nOpen ${link}\n${asset} stays in your wallet until you release a milestone.`,
+        text: clientCopy,
       }),
       sendMail({
         to: names.freelancerEmail,
         subject: `${clientLabel} opened ${body.title} for you`,
-        text: `${clientLabel} named you on "${body.title}" for ${total} ${asset}.\n\nOpen ${link}\nConnect ${freelancer} to submit evidence. Payment moves when the client releases a milestone.`,
+        text: freelancerCopy,
       }),
     ]);
 

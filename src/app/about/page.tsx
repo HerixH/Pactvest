@@ -27,8 +27,8 @@ export default function AboutPage() {
       </InfoSection>
       <InfoSection title="What v0.1 includes">
         <p>
-          Pactvest MVP v0.1 runs on Stellar testnet. A pact has a client, a freelancer, and up to ten milestones. USDC stays in the
-          client wallet until they pay a submitted milestone. A milestone can be submitted, paid by the client, cancelled by the client before submission, or
+          Pactvest MVP v0.1 runs on Stellar testnet. A pact has a client, a freelancer, and up to ten milestones. The client locks USDC
+          or XLM in a Soroban escrow, then signs release or refund. A milestone can be submitted, paid by the client, cancelled by the client before submission, or
           disputed by either party.
         </p>
         <p>A dispute gives both parties one hour to agree. If they do not, the milestone returns to the client. Nothing leaves that wallet, and no admin key can move it.</p>

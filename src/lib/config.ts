@@ -23,6 +23,11 @@ export function horizonUrl(): string {
   return process.env.HORIZON_URL?.trim() || "https://horizon-testnet.stellar.org";
 }
 
+export function escrowContractId(): string | null {
+  const value = process.env.NEXT_PUBLIC_ESCROW_ADDRESS?.trim() || process.env.ESCROW_ADDRESS?.trim() || "";
+  return value.startsWith("C") && value.length >= 56 ? value : null;
+}
+
 export function friendbotUrl(account: string): string {
   return `https://friendbot.stellar.org/?addr=${encodeURIComponent(account)}`;
 }

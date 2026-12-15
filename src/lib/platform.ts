@@ -1,4 +1,4 @@
-import { prisma } from "@/lib/prisma";
+import { prisma, prismaReady } from "@/lib/prisma";
 import { formatUsdc } from "@/lib/usdc";
 import { formatXlm } from "@/lib/xlm";
 
@@ -18,22 +18,22 @@ const emptyStats: PlatformStats = {
   payments: "0",
 };
 
-export async function platformStats(): Promise<PlatformStats> {
-  let pacts: number;
-  let paymentRows: { amount: string; asset: string }[];
-  let released: { amount: string; pact: { asset: string } }[];
-  try {
-    [pacts, paymentRows, released] = await Promise.all([
-      prisma.pactRecord.count(),
-      prisma.paymentRecord.findMany({ select: { amount: true, asset: true } }),
-      prisma.milestoneRecord.findMany({
-        where: { status: 3 },
-        select: { amount: true, pact: { select: { asset: true } } },
-      }),
-    ]);
-  } catch {
-    return emptyStats;
-  }
+function isUnreachable(error: unknown) {
+  const message = error instanceof Error ? error.message : String(error ?? "");
+  return /Can't reach database server|P1001|ECONNREFUSED|ETIMEDOUT|Connection refused|database server is running|Timed out fetching a new connection|connection pool/i.test(
+    message,
+  );
+}
+
+async function loadStats(): Promise<PlatformStats> {
+  await prismaReady;
+  // Sequential reads avoid pool contention when Neon is waking or the pool is small.
+  const pacts = await prisma.pactRecord.count();
+  const paymentRows = await prisma.paymentRecord.findMany({ select: { amount: true, asset: true } });
+  const released = await prisma.milestoneRecord.findMany({
+    where: { status: 3 },
+    select: { amount: true, pact: { select: { asset: true } } },
+  });
 
   let usdc = 0n;
   let xlm = 0n;
@@ -55,6 +55,21 @@ export async function platformStats(): Promise<PlatformStats> {
     xlm: grouped(formatXlm(xlm)),
     payments: paymentRows.length.toString(),
   };
+}
+
+export async function platformStats(): Promise<PlatformStats> {
+  let lastError: unknown;
+  for (let attempt = 1; attempt <= 3; attempt += 1) {
+    try {
+      return await loadStats();
+    } catch (error) {
+      lastError = error;
+      if (!isUnreachable(error) || attempt === 3) break;
+      await new Promise((resolve) => setTimeout(resolve, attempt * 1500));
+    }
+  }
+  console.error("[platformStats]", lastError instanceof Error ? lastError.message : lastError);
+  return emptyStats;
 }
 
 function units(amount: string): bigint {

@@ -1,5 +1,5 @@
 import { isPublicKey, isTxHash, publicKey, txHash } from "@/lib/account";
-import { horizon, stroops, usdcAsset } from "@/lib/stellar";
+import { horizon, stroops, usdcAsset, withHorizonRetry } from "@/lib/stellar";
 import { usdcCode, usdcIssuer } from "@/lib/config";
 import { shortAddress } from "@/lib/format";
 import { formatUsdc } from "@/lib/usdc";
@@ -87,11 +87,13 @@ export async function analyzeRisk(subject: string): Promise<RiskReport> {
 async function walletRisk(accountId: string): Promise<RiskReport> {
   const traces: RiskTrace[] = [{ hash: accountId, url: accountUrl(accountId), label: "Account on Stellar Expert" }];
   try {
-    const account = await horizon().loadAccount(accountId);
-    const [payments, oldest] = await Promise.all([
-      horizon().payments().forAccount(accountId).limit(20).order("desc").call(),
-      horizon().operations().forAccount(accountId).limit(1).order("asc").call(),
-    ]);
+    const account = await withHorizonRetry(() => horizon().loadAccount(accountId));
+    const [payments, oldest] = await withHorizonRetry(() =>
+      Promise.all([
+        horizon().payments().forAccount(accountId).limit(20).order("desc").call(),
+        horizon().operations().forAccount(accountId).limit(1).order("asc").call(),
+      ]),
+    );
     const records = payments.records as Activity[];
     const first = (oldest.records as Activity[])[0];
     const balances = account.balances as BalanceLine[];
@@ -162,28 +164,34 @@ async function walletRisk(accountId: string): Promise<RiskReport> {
       traces,
     };
   } catch (error) {
-    if (horizonStatus(error) !== 404) throw new Error("Horizon could not be reached. Try the reading again.");
-    return {
-      subject: accountId,
-      kind: "wallet",
-      level: "high",
-      summary: "This public key is not funded on Stellar testnet.",
-      findings: [
-        {
-          level: "high",
-          title: "Account not found",
-          detail: "Horizon has no account for this key. Friendbot can create one. Pactvest does not block the key.",
-        },
-      ],
-      traces,
-    };
+    if (horizonStatus(error) === 404) {
+      return {
+        subject: accountId,
+        kind: "wallet",
+        level: "high",
+        summary: "This public key is not funded on Stellar testnet.",
+        findings: [
+          {
+            level: "high",
+            title: "Account not found",
+            detail: "Horizon has no account for this key. Friendbot can create one. Pactvest does not block the key.",
+          },
+        ],
+        traces,
+      };
+    }
+    throw new Error("Stellar Horizon was slow or unavailable. Wait a moment and read again.");
   }
 }
 
 async function transactionRisk(hash: string): Promise<RiskReport> {
   try {
-    const tx = await horizon().transactions().transaction(hash).call();
-    const ops = await horizon().operations().forTransaction(hash).limit(10).call();
+    const [tx, ops] = await withHorizonRetry(() =>
+      Promise.all([
+        horizon().transactions().transaction(hash).call(),
+        horizon().operations().forTransaction(hash).limit(10).call(),
+      ]),
+    );
     const payment = ops.records.find((record) => record.type === "payment");
     const findings: RiskFinding[] = [];
     if (!tx.successful) {
@@ -224,6 +232,6 @@ async function transactionRisk(hash: string): Promise<RiskReport> {
     };
   } catch (error) {
     if (horizonStatus(error) === 404) throw new Error("That transaction is not on Stellar testnet.");
-    throw new Error("Horizon could not be reached. Try the reading again.");
+    throw new Error("Stellar Horizon was slow or unavailable. Wait a moment and read again.");
   }
 }

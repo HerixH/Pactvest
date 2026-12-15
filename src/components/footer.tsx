@@ -10,11 +10,12 @@ export function Footer() {
             <Logo className="h-9 w-auto" />
           </Link>
           <p className="mt-4 text-sm leading-6 text-zinc-400">
-            AI-powered programmable escrow for trusted digital commerce. The review is advisory. Only the client releases funds.
+            AI judgment plus non custodial Stellar settlement. Reviews never move money. Milestone funds lock in Soroban until the client
+            signs the release.
           </p>
         </div>
         <div>
-          <p className="flex h-9 items-center text-xs font-semibold uppercase tracking-[0.16em] text-zinc-500">Product</p>
+          <p className="flex h-9 items-center text-xs font-semibold uppercase tracking-[0.16em] text-white">Product</p>
           <ul className="mt-4 grid gap-3 text-sm">
             <li>
               <a className="text-zinc-300 hover:text-white" href="/#flow">
@@ -28,7 +29,7 @@ export function Footer() {
             </li>
             <li>
               <Link className="text-zinc-300 hover:text-white" href="/app">
-                Escrow
+                Pacts
               </Link>
             </li>
             <li>
@@ -41,10 +42,15 @@ export function Footer() {
                 Pay
               </Link>
             </li>
+            <li>
+              <Link className="text-zinc-300 hover:text-white" href="/reputation">
+                Reputation
+              </Link>
+            </li>
           </ul>
         </div>
         <div>
-          <div className="h-9" aria-hidden="true" />
+          <p className="flex h-9 items-center text-xs font-semibold uppercase tracking-[0.16em] text-white">Tools</p>
           <ul className="mt-4 grid gap-3 text-sm">
             <li>
               <Link className="text-zinc-300 hover:text-white" href="/verify">
@@ -57,8 +63,8 @@ export function Footer() {
               </Link>
             </li>
             <li>
-              <Link className="text-zinc-300 hover:text-white" href="/reputation">
-                Reputation
+              <Link className="text-zinc-300 hover:text-white" href="/agent">
+                Agent
               </Link>
             </li>
             <li>
@@ -74,7 +80,7 @@ export function Footer() {
           </ul>
         </div>
         <div>
-          <p className="flex h-9 items-center text-xs font-semibold uppercase tracking-[0.16em] text-zinc-500">Company</p>
+          <p className="flex h-9 items-center text-xs font-semibold uppercase tracking-[0.16em] text-white">Pactvest</p>
           <ul className="mt-4 grid gap-3 text-sm">
             <li>
               <Link className="text-zinc-300 hover:text-white" href="/about">

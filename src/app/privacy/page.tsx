@@ -40,7 +40,7 @@ export default function PrivacyPage() {
           app’s database; they are not written into the Stellar transaction.
         </p>
         <p>
-          In v0.1, funds stay in the client wallet until the client signs a payment. Pactvest is not a custodian of those assets and has no
+          In v0.1, when Soroban escrow is configured, the client locks funds in the on-chain contract until they sign a release or refund. Pactvest is not a custodian of those assets and has no
           admin key that can move them.
         </p>
       </InfoSection>

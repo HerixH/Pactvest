@@ -102,7 +102,7 @@ export default function AppHomePage() {
                 <Mark className="h-10 w-10" />
               </IconBadge>
               <p className="mt-4 text-center text-sm text-zinc-300">
-                USDC or XLM stays in the client wallet until they release a milestone. A dispute gives both parties one hour to agree, or the milestone returns to the client.
+                After you open a pact, lock USDC or XLM in the Soroban escrow. Release or refund needs the client wallet signature. A dispute gives both parties one hour to agree.
               </p>
             </div>
           </MaterialCard>
@@ -140,18 +140,20 @@ export default function AppHomePage() {
 
       <MaterialCard highlight className="mt-8">
         <p className="text-xs font-semibold uppercase tracking-[0.16em] text-zinc-400">Release record</p>
-        <div className="mt-4 grid gap-6 sm:grid-cols-2">
+        <div className="mt-3 grid gap-4 sm:grid-cols-2">
           <div>
-            <p className="font-display text-3xl text-white sm:text-4xl">{released.length.toString()}</p>
-            <p className="mt-1 text-sm text-zinc-400">Milestones paid to this account</p>
+            <p className="text-xl font-semibold text-white">{released.length.toString()}</p>
+            <p className="mt-1 text-xs text-zinc-400">Milestones paid to this account</p>
           </div>
           <div>
-            <p className="break-all font-display text-3xl text-[#c6f000] sm:text-4xl">{formatUsdc(releasedUsdc)}</p>
-            <p className="mt-1 text-sm text-zinc-400">USDC volume paid to this account</p>
-            {releasedXlm > 0n ? <p className="mt-3 break-all font-display text-3xl text-[#c6f000] sm:text-4xl">{formatXlm(releasedXlm)} XLM</p> : null}
+            <p className="break-all text-xl font-semibold text-[#c6f000]">{formatUsdc(releasedUsdc)} USDC</p>
+            {releasedXlm > 0n ? (
+              <p className="mt-1 break-all text-xl font-semibold text-[#c6f000]">{formatXlm(releasedXlm)} XLM</p>
+            ) : null}
+            <p className="mt-1 text-xs text-zinc-400">Volume paid to this account</p>
           </div>
         </div>
-        <Link href={`/reputation?wallet=${address}`} className="mt-5 inline-flex text-sm font-semibold text-[#c6f000]">
+        <Link href={`/reputation?wallet=${address}`} className="mt-4 inline-flex text-sm font-semibold text-[#c6f000]">
           Open the portable record
         </Link>
       </MaterialCard>
@@ -181,7 +183,7 @@ export default function AppHomePage() {
         </div>
       ) : null}
 
-      <div className="mt-6 grid gap-4">
+      <div className="mt-6 grid gap-1.5">
         {loading ? <WaitingLabel>Loading agreements…</WaitingLabel> : null}
         {!loading && records.length === 0 ? (
           <MaterialCard>
@@ -210,31 +212,33 @@ export default function AppHomePage() {
           const open = record.milestones.reduce((total, milestone) => {
             return milestone.status === 1 || milestone.status === 2 || milestone.status === 5 ? total + BigInt(milestone.amount) : total;
           }, 0n);
+          const closed = open === 0n;
+          const money = record.asset === "XLM" ? `${formatXlm(open)} XLM` : `${formatUsdc(open)} USDC`;
+          const statusBits = record.milestones.map((milestone) => `${milestone.index + 1}. ${MILESTONE_STATUS[milestone.status] ?? "?"}`).join(" · ");
           return (
-            <Link key={record.id} href={`/app/pacts/${record.id}`}>
-              <MaterialCard className="transition hover:border-[#c6f000]/40">
-                <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div>
-                    <p className="text-xs uppercase tracking-[0.16em] text-zinc-500">{role}</p>
-                    <p className="mt-1 text-xl font-semibold">{record.title || `Pact #${record.id}`}</p>
-                    <p className="mt-1 text-sm text-zinc-400">
-                      {role === "Client" ? "Freelancer" : "Client"} {counterparty}
-                      {partyOpen(statuses, role === "Client" ? "freelancer" : "client") ? (
-                        <span className="ml-2 rounded-full bg-[#c6f000]/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#c6f000]">Open</span>
-                      ) : null}
-                    </p>
-                  </div>
-                  <p className="text-sm text-[#c6f000]">{record.asset === "XLM" ? `${formatXlm(open)} XLM` : `${formatUsdc(open)} USDC`} open</p>
+            <Link
+              key={record.id}
+              href={`/app/pacts/${record.id}`}
+              className="block rounded-xl border border-white/10 bg-[#141816] px-3 py-2 transition hover:border-[#c6f000]/40"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-semibold text-white">
+                    <span className="mr-1.5 text-[10px] font-semibold uppercase tracking-wide text-zinc-500">{role}</span>
+                    {record.title || `Pact #${record.id}`}
+                  </p>
+                  <p className="mt-0.5 truncate text-[11px] text-zinc-400">
+                    {role === "Client" ? "Freelancer" : "Client"} {counterparty}
+                    {partyOpen(statuses, role === "Client" ? "freelancer" : "client") ? " · Open" : ""}
+                    {" · "}
+                    {statusBits}
+                  </p>
                 </div>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {record.milestones.map((milestone) => (
-                    <span key={milestone.index} className="rounded-full bg-white/5 px-2.5 py-1 text-xs text-zinc-300">
-                      {milestone.index + 1}. {MILESTONE_STATUS[milestone.status] ?? "Unknown"}
-                    </span>
-                  ))}
-                </div>
-                {next || waiting ? <p className="mt-4 text-sm text-[#c6f000]">{next || waiting}</p> : null}
-              </MaterialCard>
+                <p className={`shrink-0 text-[11px] ${closed ? "text-zinc-500" : "text-[#c6f000]"}`}>
+                  {closed ? `${money} closed` : `${money} open`}
+                </p>
+              </div>
+              {next || waiting ? <p className="mt-1 truncate text-[11px] text-[#c6f000]">{next || waiting}</p> : null}
             </Link>
           );
         })}

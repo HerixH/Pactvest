@@ -21,6 +21,8 @@ model PactRecord {
   freelancerName   String             @default("")
   freelancerEmail  String             @default("")
   asset            String             @default("USDC")
+  escrowPactId     String             @default("")
+  fundTxHash       String             @default("")
   createdAt        DateTime           @default(now())
   milestones       MilestoneRecord[]
 }
@@ -47,6 +49,7 @@ model MilestoneRecord {
   disputedAt            DateTime?
   clientResolution      String             @default("")
   freelancerResolution  String             @default("")
+  settleTxHash          String             @default("")
   pact         PactRecord @relation(fields: [pactId], references: [id], onDelete: Cascade)
 
   @@unique([pactId, index])
