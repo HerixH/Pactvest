@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="300" viewBox="0 0 960 300" role="img" aria-labelledby="title">
+  <title id="title">Who uses Pactvest</title>
+  <defs>
+    <linearGradient id="rlBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0b0d0a"/><stop offset="100%" stop-color="#141816"/></linearGradient>
+    <pattern id="rlDots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#c6f000" fill-opacity=".1"/></pattern>
+  </defs>
+  <rect width="960" height="300" rx="28" fill="url(#rlBg)"/>
+  <rect width="960" height="300" rx="28" fill="url(#rlDots)"/>
+  <text x="48" y="48" fill="#f4f4f5" font-family="Archivo Black, Impact, Arial Black, sans-serif" font-size="22">WHO IT IS FOR</text>
+  <text x="48" y="74" fill="#a1a1aa" font-family="Manrope, Segoe UI, sans-serif" font-size="13">Three audiences. One settlement rule.</text>
+
+  <g font-family="Manrope, Segoe UI, sans-serif">
+    <rect x="48" y="100" width="280" height="160" rx="20" fill="#141816" stroke="rgba(198,240,0,0.4)"/>
+    <text x="72" y="140" fill="#c6f000" font-size="12" letter-spacing="2" font-weight="700">CLIENTS</text>
+    <text x="72" y="172" fill="#f4f4f5" font-size="15" font-weight="700">Hold the funds</text>
+    <text x="72" y="198" fill="#a1a1aa" font-size="13">Structure milestones</text>
+    <text x="72" y="220" fill="#a1a1aa" font-size="13">Review evidence</text>
+    <text x="72" y="242" fill="#a1a1aa" font-size="13">Sign the Stellar release</text>
+
+    <rect x="340" y="100" width="280" height="160" rx="20" fill="#141816" stroke="rgba(255,255,255,0.12)"/>
+    <text x="364" y="140" fill="#c6f000" font-size="12" letter-spacing="2" font-weight="700">FREELANCERS</text>
+    <text x="364" y="172" fill="#f4f4f5" font-size="15" font-weight="700">Deliver the work</text>
+    <text x="364" y="198" fill="#a1a1aa" font-size="13">Clear acceptance criteria</text>
+    <text x="364" y="220" fill="#a1a1aa" font-size="13">Submit evidence</text>
+    <text x="364" y="242" fill="#a1a1aa" font-size="13">Earn public reputation</text>
+
+    <rect x="632" y="100" width="280" height="160" rx="20" fill="#141816" stroke="rgba(255,255,255,0.12)"/>
+    <text x="656" y="140" fill="#c6f000" font-size="12" letter-spacing="2" font-weight="700">BUILDERS</text>
+    <text x="656" y="172" fill="#f4f4f5" font-size="15" font-weight="700">Integrate the API</text>
+    <text x="656" y="198" fill="#a1a1aa" font-size="13">Same routes as the app</text>
+    <text x="656" y="220" fill="#a1a1aa" font-size="13">Reads are public</text>
+    <text x="656" y="242" fill="#a1a1aa" font-size="13">Writes need wallet signatures</text>
+  </g>
+</svg>

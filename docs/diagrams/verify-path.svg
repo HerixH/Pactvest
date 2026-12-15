@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" aria-labelledby="title">
+  <title id="title">How judges verify a payment</title>
+  <defs>
+    <linearGradient id="vpBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0b0d0a"/><stop offset="100%" stop-color="#141816"/></linearGradient>
+    <pattern id="vpDots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#c6f000" fill-opacity=".1"/></pattern>
+    <linearGradient id="vpLimeE" gradientUnits="userSpaceOnUse" x1="0" y1="-19" x2="0" y2="19"><stop offset="0" stop-color="#F6FFB8"/><stop offset=".5" stop-color="#D5FF3A"/><stop offset="1" stop-color="#7FB300"/></linearGradient>
+    <linearGradient id="vpLimeF" gradientUnits="userSpaceOnUse" x1="-20" y1="-19" x2="22" y2="19"><stop offset="0" stop-color="#E4FF5E"/><stop offset=".45" stop-color="#C6F000"/><stop offset="1" stop-color="#8CC200"/></linearGradient>
+    <linearGradient id="vpObE" gradientUnits="userSpaceOnUse" x1="0" y1="-19" x2="0" y2="19"><stop offset="0" stop-color="#5E8176"/><stop offset=".5" stop-color="#2B3F39"/><stop offset="1" stop-color="#1F6B58"/></linearGradient>
+    <linearGradient id="vpObF" gradientUnits="userSpaceOnUse" x1="-25" y1="-19" x2="10" y2="19"><stop offset="0" stop-color="#1C2321"/><stop offset=".5" stop-color="#0E1311"/><stop offset="1" stop-color="#050807"/></linearGradient>
+    <clipPath id="vpTop"><rect x="-60" y="-40" width="120" height="40"/></clipPath>
+  </defs>
+  <rect width="960" height="280" rx="28" fill="url(#vpBg)"/>
+  <rect width="960" height="280" rx="28" fill="url(#vpDots)"/>
+  <g transform="translate(48 40) scale(0.55)">
+    <g transform="rotate(28)">
+      <path d="M -22 -13 H -6 A 13 13 0 0 1 -6 13 H -22 A 13 13 0 0 1 -22 -13 Z" fill="none" stroke="url(#vpObE)" stroke-width="11" stroke-linejoin="round"/>
+      <path d="M -22 -13 H -6 A 13 13 0 0 1 -6 13 H -22 A 13 13 0 0 1 -22 -13 Z" fill="none" stroke="url(#vpObF)" stroke-width="8.6"/>
+      <path d="M 6 -13 H 22 A 13 13 0 0 1 22 13 H 6 A 13 13 0 0 1 6 -13 Z" fill="none" stroke="url(#vpLimeE)" stroke-width="11" stroke-linejoin="round"/>
+      <path d="M 6 -13 H 22 A 13 13 0 0 1 22 13 H 6 A 13 13 0 0 1 6 -13 Z" fill="none" stroke="url(#vpLimeF)" stroke-width="8.8"/>
+      <g clip-path="url(#vpTop)">
+        <path d="M -22 -13 H -6 A 13 13 0 0 1 -6 13 H -22 A 13 13 0 0 1 -22 -13 Z" fill="none" stroke="url(#vpObE)" stroke-width="11" stroke-linejoin="round"/>
+        <path d="M -22 -13 H -6 A 13 13 0 0 1 -6 13 H -22 A 13 13 0 0 1 -22 -13 Z" fill="none" stroke="url(#vpObF)" stroke-width="8.6"/>
+      </g>
+    </g>
+  </g>
+  <text x="100" y="48" fill="#f4f4f5" font-family="Archivo Black, Impact, Arial Black, sans-serif" font-size="22">VERIFY ON-CHAIN</text>
+  <text x="100" y="74" fill="#a1a1aa" font-family="Manrope, Segoe UI, sans-serif" font-size="13">Do not trust the UI alone. Follow the receipt to Horizon.</text>
+
+  <g font-family="Manrope, Segoe UI, sans-serif">
+    <rect x="48" y="110" width="190" height="120" rx="18" fill="#141816" stroke="rgba(198,240,0,0.35)"/>
+    <text x="143" y="150" text-anchor="middle" fill="#c6f000" font-size="28" font-weight="700">1</text>
+    <text x="143" y="180" text-anchor="middle" fill="#f4f4f5" font-size="14" font-weight="700">Pay or release</text>
+    <text x="143" y="204" text-anchor="middle" fill="#a1a1aa" font-size="12">on pactvest.vercel.app</text>
+
+    <path d="M248 170 H278" stroke="#c6f000" stroke-width="2"/>
+    <polygon points="274,166 282,170 274,174" fill="#c6f000"/>
+
+    <rect x="282" y="110" width="190" height="120" rx="18" fill="#141816" stroke="rgba(255,255,255,0.12)"/>
+    <text x="377" y="150" text-anchor="middle" fill="#c6f000" font-size="28" font-weight="700">2</text>
+    <text x="377" y="180" text-anchor="middle" fill="#f4f4f5" font-size="14" font-weight="700">Open /tx/hash</text>
+    <text x="377" y="204" text-anchor="middle" fill="#a1a1aa" font-size="12">in-app receipt page</text>
+
+    <path d="M482 170 H512" stroke="#c6f000" stroke-width="2"/>
+    <polygon points="508,166 516,170 508,174" fill="#c6f000"/>
+
+    <rect x="516" y="110" width="190" height="120" rx="18" fill="#141816" stroke="rgba(255,255,255,0.12)"/>
+    <text x="611" y="150" text-anchor="middle" fill="#c6f000" font-size="28" font-weight="700">3</text>
+    <text x="611" y="180" text-anchor="middle" fill="#f4f4f5" font-size="14" font-weight="700">Stellar Expert</text>
+    <text x="611" y="204" text-anchor="middle" fill="#a1a1aa" font-size="12">testnet explorer</text>
+
+    <path d="M716 170 H746" stroke="#c6f000" stroke-width="2"/>
+    <polygon points="742,166 750,170 742,174" fill="#c6f000"/>
+
+    <rect x="750" y="110" width="170" height="120" rx="18" fill="#1a2208" stroke="#c6f000" stroke-width="1.5"/>
+    <text x="835" y="150" text-anchor="middle" fill="#c6f000" font-size="28" font-weight="700">4</text>
+    <text x="835" y="180" text-anchor="middle" fill="#c6f000" font-size="14" font-weight="700">Confirm op</text>
+    <text x="835" y="204" text-anchor="middle" fill="#d4d4d8" font-size="12">payment on ledger</text>
+  </g>
+</svg>

@@ -1,18 +1,35 @@
 # Pactvest
 
 <p align="center">
-  <img src="public/brand/lockup-dark.svg" alt="Pactvest" width="420" />
+  <img src="public/brand/lockup-dark.svg" alt="Pactvest" width="380" />
 </p>
 
 <p align="center">
-  <img src="docs/diagrams/hero-banner.svg" alt="Pactvest on Stellar testnet" width="100%" />
+  <img src="docs/diagrams/hero-banner.svg" alt="AI advises. The client wallet pays on Stellar." width="100%" />
+</p>
+
+<p align="center">
+  <a href="https://pactvest.vercel.app"><strong>Live demo</strong></a>
+  ·
+  <strong>Stellar testnet</strong>
+  ·
+  <a href="https://dorahacks.io/hackathon/stellar-hacks-full-orbit">Full Orbit 2026</a>
 </p>
 
 Pactvest is trust infrastructure for digital freelance work. A client and a freelancer agree on milestones. The freelancer submits evidence. An optional AI review checks that evidence against the criteria. **Only the client’s Stellar wallet can release funds**, and only when the client signs the payment.
 
-**Live demo:** [pactvest.vercel.app](https://pactvest.vercel.app)  
-**Network:** Stellar testnet · Horizon `https://horizon-testnet.stellar.org`  
-**Repo:** open source · judges can clone and run
+## Contents
+
+- [The problem](#the-problem)
+- [Who it is for](#who-it-is-for)
+- [Product constellation](#product-constellation)
+- [How a pact moves](#how-a-pact-moves)
+- [Release sequence](#release-sequence-the-critical-path)
+- [System map](#system-map)
+- [Why Stellar](#why-stellar)
+- [Verify on Stellar](#verify-on-stellar)
+- [How to run](#how-to-run)
+- [Repository map](#repository-map)
 
 ## The problem
 
@@ -34,6 +51,10 @@ Pactvest splits that into two lanes: judgment and settlement.
 </p>
 
 ## Who it is for
+
+<p align="center">
+  <img src="docs/diagrams/roles.svg" alt="Clients hold funds and sign releases; freelancers deliver; builders integrate the API" width="920" />
+</p>
 
 | Audience | What they get |
 | --- | --- |
@@ -112,7 +133,7 @@ This is the only path that moves USDC or XLM. If the wallet refuses to sign, not
   <img src="docs/diagrams/system-map.svg" alt="Browser and wallet connect to Pactvest API; Neon Postgres and Horizon testnet" width="920" />
 </p>
 
-**Stack:** Next.js (App Router), React, Prisma, Neon Postgres, Stellar SDK + Wallets Kit, optional OpenAI, Vercel hosting.
+**Stack:** Next.js (App Router) · React · Prisma · Neon Postgres · Stellar SDK + Wallets Kit · optional OpenAI · Vercel
 
 ## Why Stellar
 
@@ -127,15 +148,18 @@ This is the only path that moves USDC or XLM. If the wallet refuses to sign, not
 
 Judges should not trust screenshots alone. Confirm a real settlement:
 
+<p align="center">
+  <img src="docs/diagrams/verify-path.svg" alt="Pay or release, open receipt, Stellar Expert, confirm payment operation" width="920" />
+</p>
+
 1. Open [pactvest.vercel.app](https://pactvest.vercel.app)
 2. Connect a wallet on **Stellar testnet**
 3. Complete **Pay** or release a milestone from Escrow
 4. Open the in-app receipt at `/tx/<transaction_hash>`
 5. Follow the link to **Stellar Expert (testnet)** and check the payment operation
 
+**Horizon:** `https://horizon-testnet.stellar.org`  
 **Test USDC issuer (Circle):** `GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5`
-
-Every successful release produces a Horizon transaction you can open in the explorer. The receipt page is the hand-off between Pactvest and the public ledger.
 
 ## How to run
 
