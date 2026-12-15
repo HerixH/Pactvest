@@ -8,14 +8,6 @@
   <img src="docs/diagrams/hero-banner.svg" alt="AI advises. The client wallet pays on Stellar." width="100%" />
 </p>
 
-<p align="center">
-  <a href="https://pactvest.vercel.app"><strong>Live demo</strong></a>
-  ·
-  <strong>Stellar testnet</strong>
-  ·
-  <a href="https://dorahacks.io/hackathon/stellar-hacks-full-orbit">Full Orbit 2026</a>
-</p>
-
 **Pactvest** is the trust infrastructure for digital commerce on Stellar testnet.
 
 AI can review evidence; it never moves money. Clients lock USDC or XLM in **Soroban** escrow, freelancers submit work, and only a **client wallet signature** releases or refunds. Disputes need matching votes within one hour. Every payout leaves a receipt you can open on Stellar. A separate **Agent** product sells paid AI advice over **x402** without touching that escrow.
