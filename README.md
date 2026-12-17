@@ -1,11 +1,7 @@
 # Pactvest
 
 <p align="center">
-  <img src="public/brand/lockup-dark.svg" alt="Pactvest" width="380" />
-</p>
-
-<p align="center">
-  <img src="public/brand/hero-mark.png" alt="Pactvest mark" width="120" />
+  <img src="docs/diagrams/readme-lockup.svg" alt="Pactvest" width="720" />
 </p>
 
 <p align="center">

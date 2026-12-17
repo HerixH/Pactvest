@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-label="Pactvest">
+  <defs>
+    <linearGradient id="rlBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0b0d0a"/><stop offset="100%" stop-color="#141816"/></linearGradient>
+    <pattern id="rlDots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#c6f000" fill-opacity=".12"/></pattern>
+    <linearGradient id="rlLimeE" gradientUnits="userSpaceOnUse" x1="0" y1="-19" x2="0" y2="19"><stop offset="0" stop-color="#F6FFB8"/><stop offset=".5" stop-color="#D5FF3A"/><stop offset="1" stop-color="#7FB300"/></linearGradient>
+    <linearGradient id="rlLimeF" gradientUnits="userSpaceOnUse" x1="-20" y1="-19" x2="22" y2="19"><stop offset="0" stop-color="#E4FF5E"/><stop offset=".45" stop-color="#C6F000"/><stop offset="1" stop-color="#8CC200"/></linearGradient>
+    <linearGradient id="rlObE" gradientUnits="userSpaceOnUse" x1="0" y1="-19" x2="0" y2="19"><stop offset="0" stop-color="#5E8176"/><stop offset=".5" stop-color="#2B3F39"/><stop offset="1" stop-color="#1F6B58"/></linearGradient>
+    <linearGradient id="rlObF" gradientUnits="userSpaceOnUse" x1="-25" y1="-19" x2="10" y2="19"><stop offset="0" stop-color="#1C2321"/><stop offset=".5" stop-color="#0E1311"/><stop offset="1" stop-color="#050807"/></linearGradient>
+    <clipPath id="rlTop"><rect x="-60" y="-40" width="120" height="40"/></clipPath>
+    <filter id="rlGlow" x="-60%" y="-120%" width="220%" height="340%"><feGaussianBlur stdDeviation="3.2"/></filter>
+  </defs>
+  <rect width="960" height="200" rx="28" fill="url(#rlBg)"/>
+  <rect width="960" height="200" rx="28" fill="url(#rlDots)"/>
+  <g transform="translate(250 100) scale(2.15) rotate(28)">
+    <path d="M 6 -13 H 22 A 13 13 0 0 1 22 13 H 6 A 13 13 0 0 1 6 -13 Z" fill="none" stroke="#C6F000" stroke-opacity=".55" stroke-width="9" filter="url(#rlGlow)"/>
+    <path d="M -22 -13 H -6 A 13 13 0 0 1 -6 13 H -22 A 13 13 0 0 1 -22 -13 Z" fill="none" stroke="url(#rlObE)" stroke-width="11" stroke-linejoin="round"/>
+    <path d="M -22 -13 H -6 A 13 13 0 0 1 -6 13 H -22 A 13 13 0 0 1 -22 -13 Z" fill="none" stroke="url(#rlObF)" stroke-width="8.6"/>
+    <path d="M -22 -13 H -6 A 13 13 0 0 1 -6 13 H -22 A 13 13 0 0 1 -22 -13 Z" fill="none" stroke="#9FC4B8" stroke-opacity=".16" stroke-width="1" transform="translate(0 -1.4)"/>
+    <path d="M 6 -13 H 22 A 13 13 0 0 1 22 13 H 6 A 13 13 0 0 1 6 -13 Z" fill="none" stroke="url(#rlLimeE)" stroke-width="11" stroke-linejoin="round"/>
+    <path d="M 6 -13 H 22 A 13 13 0 0 1 22 13 H 6 A 13 13 0 0 1 6 -13 Z" fill="none" stroke="url(#rlLimeF)" stroke-width="8.8"/>
+    <path d="M 6 -13 H 22 A 13 13 0 0 1 22 13 H 6 A 13 13 0 0 1 6 -13 Z" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.1" transform="translate(0 -1.3)"/>
+    <g clip-path="url(#rlTop)">
+      <path d="M -22 -13 H -6 A 13 13 0 0 1 -6 13 H -22 A 13 13 0 0 1 -22 -13 Z" fill="none" stroke="url(#rlObE)" stroke-width="11" stroke-linejoin="round"/>
+      <path d="M -22 -13 H -6 A 13 13 0 0 1 -6 13 H -22 A 13 13 0 0 1 -22 -13 Z" fill="none" stroke="url(#rlObF)" stroke-width="8.6"/>
+      <path d="M -22 -13 H -6 A 13 13 0 0 1 -6 13 H -22 A 13 13 0 0 1 -22 -13 Z" fill="none" stroke="#9FC4B8" stroke-opacity=".16" stroke-width="1" transform="translate(0 -1.4)"/>
+    </g>
+  </g>
+  <text x="360" y="118" fill="#FFFFFF" font-family="Archivo Black, Impact, Arial Black, sans-serif" font-size="64" letter-spacing="1">Pactvest</text>
+</svg>
