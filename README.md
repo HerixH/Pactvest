@@ -5,6 +5,10 @@
 </p>
 
 <p align="center">
+  <img src="public/brand/hero-mark.png" alt="Pactvest mark" width="120" />
+</p>
+
+<p align="center">
   <img src="docs/diagrams/hero-banner.svg" alt="AI advises. The client wallet pays on Stellar." width="100%" />
 </p>
 
@@ -17,6 +21,7 @@ AI can review evidence; it never moves money. Clients lock USDC or XLM in **Soro
 | If you want… | Go to |
 | --- | --- |
 | See it live | [pactvest.vercel.app](https://pactvest.vercel.app) |
+| Connect a wallet | [Connect a wallet](#connect-a-wallet) |
 | Understand the money rule | [Two lanes](#two-lanes) |
 | Walk a pact end to end | [How a pact moves](#how-a-pact-moves) |
 | Confirm a real tx | [Verify on Stellar](#verify-on-stellar) |
@@ -28,6 +33,7 @@ AI can review evidence; it never moves money. Clients lock USDC or XLM in **Soro
 - [Two lanes](#two-lanes)
 - [Who it is for](#who-it-is-for)
 - [Products](#products)
+- [Connect a wallet](#connect-a-wallet)
 - [How a pact moves](#how-a-pact-moves)
 - [Release sequence](#release-sequence)
 - [System map](#system-map)
@@ -121,6 +127,37 @@ Surfaces share one rule for pact funds: **only a client-signed Stellar release o
 
 ---
 
+## Connect a wallet
+
+Pactvest never sees a seed phrase. The browser asks your wallet to sign. Switch the wallet to **Stellar testnet** before you connect. A mainnet signature is rejected.
+
+<p align="center">
+  <img src="docs/diagrams/connect-paths.svg" alt="Phone uses Varial or LOBSTR through WalletConnect. Desktop uses extensions. The Varial in-app browser connects directly." width="920" />
+</p>
+
+<p align="center"><em>Figure: three ways in. Lime marks the path that actually opens a phone wallet.</em></p>
+
+| Where you are | What to tap |
+| --- | --- |
+| Phone browser | **Connect**, then **Varial or LOBSTR**. Pick the app you have and approve the session in that app. Albedo and xBull stay in the browser. |
+| Desktop browser | **Connect**, then the extension you use: Varial, LOBSTR, or Hana. Albedo and xBull open in a window. **Varial or LOBSTR** is also there if you want the phone app to approve a QR. |
+| Inside the Varial app browser | Connect starts the session with that app. You do not install a browser extension. |
+
+On a phone, Varial and LOBSTR are apps, not extensions. The phone sheet uses WalletConnect so those apps can approve the connection.
+
+Set `NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID` if you want your own Reown project. A public client id is built in so the live site can open those apps without extra setup. Add `https://pactvest.vercel.app` and your local origin to the project’s allowed domains when you use your own id.
+
+<p align="center">
+  <img src="docs/diagrams/fund-testnet.svg" alt="Turn the wallet to testnet, fund XLM with Friendbot, add a USDC trustline from the Circle faucet, then the client signs the Soroban lock." width="920" />
+</p>
+
+<p align="center"><em>Figure: fund the account before a lock or a Pay transfer.</em></p>
+
+- [Friendbot](https://friendbot.stellar.org) for test XLM
+- [Circle faucet](https://faucet.circle.com) for test USDC, after the wallet adds the USDC trustline
+
+---
+
 ## How a pact moves
 
 <p align="center">
@@ -205,11 +242,17 @@ sequenceDiagram
 
 ## Why Stellar
 
+<p align="center">
+  <img src="docs/diagrams/why-stellar.svg" alt="Stellar testnet is cheap to try, every payout is a public transaction, wallets work on phone and desktop, and the same shape can move to mainnet later" width="920" />
+</p>
+
+<p align="center"><em>Figure: testnet is the product today. Mainnet is a config change, not a new product.</em></p>
+
 | Need | Fit |
 | --- | --- |
 | Cheap test payments | Friendbot XLM + Circle test USDC |
 | Provable settlement | Every release is a tx judges can open |
-| Familiar wallets | Freighter, Lobstr, Stellar Wallets Kit |
+| Familiar wallets | Varial, LOBSTR, Hana, Albedo, xBull, plus WalletConnect on a phone |
 | Path to mainnet | Same shape; swap Horizon, passphrase, USDC issuer later |
 
 ---
@@ -223,7 +266,7 @@ Do not trust screenshots alone.
 </p>
 
 1. Open [pactvest.vercel.app](https://pactvest.vercel.app)
-2. Connect a wallet on **Stellar testnet**
+2. Connect a wallet on **Stellar testnet** (on a phone, use **Varial or LOBSTR**)
 3. Create a pact, lock escrow, release a milestone (or use **Pay**)
 4. Open the in-app receipt at `/tx/<hash>` (released milestones show the settle hash)
 5. Open **Stellar Expert (testnet)** and confirm the operation
@@ -235,6 +278,12 @@ Do not trust screenshots alone.
 ---
 
 ## How to run
+
+<p align="center">
+  <img src="docs/diagrams/local-run.svg" alt="Clone, copy env, migrate Prisma, npm run dev, open localhost port 3001" width="920" />
+</p>
+
+<p align="center"><em>Figure: from a fresh clone to the local app.</em></p>
 
 ### Prerequisites
 
@@ -264,6 +313,8 @@ cp .env.example .env
 | `OPENAI_API_KEY` | No | Structure + evidence review |
 | `RESEND_API_KEY` / `MAIL_FROM` | No | Email receipts |
 | `APP_ORIGIN` | No | Public URL in production |
+| `NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID` | No | Your Reown project id for phone wallets. A public client id is used when this is empty |
+| `ADMIN_WALLETS` | No | Comma-separated `G…` addresses allowed to open `/admin` |
 
 ```bash
 npx prisma migrate deploy
@@ -275,7 +326,7 @@ App: [http://localhost:3001](http://localhost:3001)
 ### Demo path for judges
 
 1. Open the live site or local app  
-2. Connect a **Stellar testnet** wallet  
+2. Connect a **Stellar testnet** wallet. On a phone, choose **Varial or LOBSTR** and approve in the app  
 3. Friendbot for XLM; Circle faucet for USDC if needed  
 4. **New pact** → lock escrow → submit evidence → client release  
 5. Open the receipt hash on Stellar Expert  
@@ -285,6 +336,12 @@ Preview Pay overlay without sending: `/pay?preview=processing`
 ---
 
 ## Repository map
+
+<p align="center">
+  <img src="docs/diagrams/routes.svg" alt="Routes for a new pact, agreements, pay, receipts, verify, risk, reputation, agent, and the API" width="920" />
+</p>
+
+<p align="center"><em>Figure: the surfaces a person actually opens.</em></p>
 
 ```text
 src/app/              App Router pages + API routes
