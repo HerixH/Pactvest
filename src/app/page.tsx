@@ -18,12 +18,12 @@ export default async function HomePage() {
   }));
   return (
     <main>
-      <section className="mx-auto flex max-w-5xl flex-col items-center px-4 pt-10 text-center sm:px-5 md:pt-16">
-        <h1 className="inline-flex items-center gap-4 text-white sm:gap-5">
-          <Mark className="h-24 w-24 sm:h-36 sm:w-36" />
-          <span className="font-display text-[clamp(2.15rem,11vw,6rem)] uppercase leading-[0.88]">Pactvest</span>
+      <section className="mx-auto flex max-w-5xl flex-col items-center px-4 pt-5 text-center sm:px-5 sm:pt-10 md:pt-16">
+        <h1 className="flex w-full max-w-full flex-col items-center gap-2 text-white sm:flex-row sm:gap-5">
+          <Mark className="h-12 w-12 shrink-0 sm:h-36 sm:w-36" />
+          <span className="max-w-full font-display text-[clamp(2.35rem,12vw,6rem)] uppercase leading-[0.9]">Pactvest</span>
         </h1>
-        <p className="mt-6 max-w-3xl text-xl font-semibold leading-tight text-white sm:text-3xl md:text-4xl">
+        <p className="mt-4 max-w-3xl text-base font-semibold leading-snug text-white sm:mt-6 sm:text-3xl md:text-4xl">
           The trust infrastructure for digital commerce.
         </p>
         <p className="mt-5 max-w-2xl text-sm leading-6 text-zinc-400 sm:text-base">
@@ -31,7 +31,7 @@ export default async function HomePage() {
           client wallet signature releases or refunds. Disputes need matching votes. Every payout leaves a receipt you can open on Stellar
           testnet. Agent advice is a separate x402 purchase and never touches escrow.
         </p>
-        <div className="mt-8 flex w-full max-w-md flex-col gap-3 sm:max-w-none sm:flex-row sm:justify-center">
+        <div className="mt-5 flex w-full max-w-md flex-col gap-2 sm:mt-8 sm:max-w-none sm:flex-row sm:justify-center sm:gap-3">
           <Link href="/app/new" className="rounded-xl bg-[#c6f000] px-6 py-3.5 text-center text-sm font-semibold text-black">
             Start a pact
           </Link>
@@ -65,9 +65,9 @@ export default async function HomePage() {
               <Link
                 key={product.name}
                 href={product.href}
-                className="flex w-full min-h-36 flex-col items-center justify-center gap-3 rounded-2xl border border-white/10 bg-[#141816] px-4 py-6 text-center font-display text-5xl uppercase leading-none text-[#c6f000] sm:w-[calc(50%-0.375rem)] sm:min-h-44 sm:text-4xl lg:w-[calc((100%-1.5rem)/3)]"
+                className="flex w-[calc(50%-0.375rem)] min-h-0 flex-col items-center justify-center gap-2 overflow-hidden rounded-2xl border border-white/10 bg-[#141816] px-2 py-3 text-center font-display text-sm uppercase leading-none text-[#c6f000] sm:min-h-44 sm:w-[calc(50%-0.375rem)] sm:gap-3 sm:px-4 sm:py-6 sm:text-4xl lg:w-[calc((100%-1.5rem)/3)]"
               >
-                <Mark className="h-16 w-16 sm:h-20 sm:w-20" />
+                <Mark className="h-8 w-8 sm:h-20 sm:w-20" />
                 {product.name.replace("Pactvest ", "")}
               </Link>
             ) : null,

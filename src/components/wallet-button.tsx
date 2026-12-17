@@ -25,7 +25,7 @@ export function WalletButton({ className = "", label = "Connect wallet" }: { cla
         }
         void Promise.resolve(StellarWalletsKit.profileModal()).catch(() => undefined);
       }}
-      className={`inline-flex items-center justify-center rounded-xl bg-[#c6f000] px-3 py-2 text-sm font-semibold text-black hover:bg-[#e4ff5e] sm:px-4 sm:py-2.5 sm:text-base ${wide ? "w-full" : ""} ${named ? "gap-3" : ""}`}
+      className={`inline-flex max-w-full items-center justify-center rounded-xl bg-[#c6f000] px-3 py-2 text-sm font-semibold text-black hover:bg-[#e4ff5e] sm:px-4 sm:py-2.5 sm:text-base ${wide ? "w-full" : "max-w-[9.25rem] overflow-hidden sm:max-w-none"} ${named ? "gap-3" : ""}`}
     >
       {!address ? (
         <>

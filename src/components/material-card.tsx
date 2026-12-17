@@ -17,7 +17,7 @@ export function MaterialCard({
 }) {
   const ink = tone === "ink" ? "card-ink" : "";
   const clickable = onClick ? "cursor-pointer" : "";
-  const pad = compact ? "p-3 sm:p-3.5" : "p-5 sm:p-6";
+  const pad = compact ? "p-3 sm:p-3.5" : "p-3.5 sm:p-6";
   const radius = compact ? "rounded-2xl" : "rounded-[22px]";
   if (highlight) {
     return (

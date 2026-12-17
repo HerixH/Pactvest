@@ -39,11 +39,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <div className="dotfield pointer-events-none fixed inset-0 -z-10" />
         <div className="vignette pointer-events-none fixed inset-0 -z-10" />
         <div className="page-mark pointer-events-none fixed inset-0 -z-10 flex items-center justify-center" aria-hidden="true">
-          <img src="/brand/mark-links.svg" alt="" className="h-[min(46vh,24rem)] w-auto select-none" />
+          <img src="/brand/mark-links.svg" alt="" className="h-[min(22vh,10rem)] w-auto select-none sm:h-[min(46vh,24rem)]" />
         </div>
         <SiteLoader />
         <Providers>
-          <div className="relative z-10 flex min-h-dvh flex-col pb-[calc(4.75rem+env(safe-area-inset-bottom))] md:min-h-screen md:pb-0">
+          <div className="relative z-10 flex min-h-dvh w-full max-w-full flex-col overflow-x-clip pb-[calc(4.75rem+env(safe-area-inset-bottom))] md:min-h-screen md:pb-0">
             <Header />
             <div className="flex-1">{children}</div>
             <Footer />

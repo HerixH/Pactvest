@@ -22,7 +22,7 @@ export function Header() {
     <header className="no-print sticky top-0 z-40 border-b border-white/5 bg-[#0b0d0a]/85 pt-[env(safe-area-inset-top)] backdrop-blur-md">
       <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-2 px-4 md:h-auto md:px-6 md:py-5">
         <Link href="/" className="flex min-w-0 items-center">
-          <Logo zoom className="h-8 w-auto sm:h-10" />
+          <Logo zoom className="h-7 w-auto sm:h-10" titleClassName="text-[0.95rem] sm:text-2xl" />
         </Link>
         <nav className="hidden items-center gap-4 text-sm font-medium text-zinc-300 lg:flex">
           {links.map((link) =>
@@ -37,7 +37,7 @@ export function Header() {
             ),
           )}
         </nav>
-        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+        <div className="flex min-w-0 items-center gap-2 sm:gap-3">
           <button
             type="button"
             className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 text-white"

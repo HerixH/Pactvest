@@ -11,7 +11,7 @@ export default function AgentPage() {
   return (
     <main className="mx-auto max-w-3xl px-4 pt-10 pb-16 sm:px-5">
       <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#c6f000]">Agent pay</p>
-      <h1 className="mt-2 font-display text-4xl uppercase text-white sm:text-5xl">Paid AI judgment</h1>
+      <h1 className="mt-2 max-w-full font-display text-3xl uppercase leading-none text-white sm:text-5xl">Paid AI judgment</h1>
       <p className="mt-4 text-sm leading-6 text-zinc-400 sm:text-base">
         Pactvest separates judgment from settlement. This product lets an agent or builder buy an AI review over HTTP with x402 on Stellar
         testnet. The fee is a small USDC transfer. It never locks, releases, or refunds milestone funds in Soroban escrow.

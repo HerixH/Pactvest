@@ -9,6 +9,12 @@ import { xBullModule } from "@creit.tech/stellar-wallets-kit/modules/xbull";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { shortAddress } from "@/lib/format";
 
+const VARIAL_WALLET_ID = "997a355c8f682468706a76cff1b004a7115f505fb962dac54b6e9b442dd1c380";
+const LOBSTR_WALLET_ID = "76a3d548a08cf402f5c7d021f24fd2881d767084b387a5325df88bc3d4b6f21b";
+const SCOPULY_WALLET_ID = "9c78aee7d8a771255942334d06d2cbab89e2178ee49fee4ea3b6c78032fcac76";
+/** Public client id published with the Stellar Wallets Kit example. Override with NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID. */
+const WALLETCONNECT_PROJECT_ID = process.env.NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID?.trim() || "4e0b84f6ba6bedf7c7f041d919a9f039";
+
 type WalletValue = {
   address?: string;
   ready: boolean;
@@ -22,7 +28,7 @@ const WalletContext = createContext<WalletValue | null>(null);
 const WALLET_CHOICE = "pactvest-wallet-on";
 const WALLET_MODULE = "pactvest-wallet-module";
 const WALLET_ADDRESS = "pactvest-wallet-address";
-let started = false;
+let kitReady: Promise<void> | null = null;
 
 function walletChosen() {
   try {
@@ -82,16 +88,64 @@ function kitWallet() {
   }
 }
 
-function startKit() {
-  if (started || typeof window === "undefined") return;
-  started = true;
-  const wallet = savedWallet() || kitWallet();
-  if (wallet) rememberWallet(wallet);
-  StellarWalletsKit.init({
-    network: Networks.TESTNET,
-    modules: [new VarialModule(), new AlbedoModule(), new xBullModule(), new LobstrModule(), new HanaModule()],
-    ...(wallet ? { selectedWalletId: wallet } : {}),
+function phoneBrowser() {
+  if (typeof window === "undefined") return false;
+  if (/Android|iPhone|iPad|iPod/i.test(window.navigator.userAgent)) return true;
+  return window.matchMedia("(pointer: coarse)").matches && window.innerWidth < 900;
+}
+
+async function kitModules() {
+  const extensions = [new VarialModule(), new LobstrModule(), new HanaModule()];
+  const web = [new AlbedoModule(), new xBullModule()];
+  const { WalletConnectModule, WalletConnectTargetChain } = await import("@creit.tech/stellar-wallets-kit/modules/wallet-connect");
+  const mobile = new WalletConnectModule({
+    projectId: WALLETCONNECT_PROJECT_ID,
+    metadata: {
+      name: "Pactvest",
+      description: "Agreements and payments on Stellar testnet",
+      url: window.location.origin,
+      icons: [`${window.location.origin}/brand/hero-mark.png`],
+    },
+    allowedChains: [WalletConnectTargetChain.TESTNET],
+    appKitOptions: {
+      featuredWalletIds: [VARIAL_WALLET_ID, LOBSTR_WALLET_ID, SCOPULY_WALLET_ID],
+    } as never,
   });
+  mobile.productName = "Varial or LOBSTR";
+  mobile.productUrl = window.location.origin;
+  if (phoneBrowser()) return [mobile, ...web];
+  return [...extensions, ...web, mobile];
+}
+
+function ensureKit() {
+  if (typeof window === "undefined") return Promise.resolve();
+  if (!kitReady) {
+    kitReady = (async () => {
+      const modules = await kitModules();
+      const wallet = savedWallet() || kitWallet();
+      if (wallet) rememberWallet(wallet);
+      const known = modules.some((mod) => mod.productId === wallet);
+      StellarWalletsKit.init({
+        network: Networks.TESTNET,
+        modules,
+        ...(wallet && known ? { selectedWalletId: wallet } : {}),
+      });
+    })().catch((error) => {
+      kitReady = null;
+      throw error;
+    });
+  }
+  return kitReady;
+}
+
+async function waitForMobileWallets() {
+  const deadline = Date.now() + 8000;
+  while (Date.now() < deadline) {
+    const wallets = await StellarWalletsKit.refreshSupportedWallets();
+    const row = wallets.find((wallet) => wallet.id === "wallet_connect");
+    if (!row || row.isAvailable) return;
+    await new Promise((resolve) => setTimeout(resolve, 150));
+  }
 }
 
 function applySavedWallet() {
@@ -258,7 +312,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    startKit();
+    void ensureKit();
     const stopState = StellarWalletsKit.on(KitEventType.STATE_UPDATED, (event) => {
       if (!walletChosen()) {
         setAddress(undefined);
@@ -306,7 +360,8 @@ export function WalletProvider({ children }: { children: ReactNode }) {
     address,
     ready,
     async connect(anchor?: HTMLElement) {
-      startKit();
+      await ensureKit();
+      if (phoneBrowser()) await waitForMobileWallets();
       if (anchor) placeWalletPopup(anchor);
       try {
         const result = await StellarWalletsKit.authModal();
@@ -325,7 +380,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
       await StellarWalletsKit.disconnect();
     },
     async signMessage(message: string) {
-      startKit();
+      await ensureKit();
       if (!address) throw new Error("Connect a Stellar wallet");
       resolveSigner();
       let signed;
@@ -340,7 +395,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
       return signed.signedMessage;
     },
     async signTransaction(xdr: string) {
-      startKit();
+      await ensureKit();
       if (!address) throw new Error("Connect a Stellar wallet");
       const moduleId = resolveSigner();
       await assertTestnet();
